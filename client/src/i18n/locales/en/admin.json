@@ -1,0 +1,40 @@
+{
+  "title": "Admin Panel",
+  "loginTitle": "Admin Sign In",
+  "loginSubtitle": "LAZGI & AVESTO MUSEUM Content & Reservations Management",
+  "email": "Email",
+  "password": "Password",
+  "signIn": "Sign In",
+  "logout": "Sign Out",
+  "nav": {
+    "dashboard": "Dashboard",
+    "museum": "Museum",
+    "museumPages": "Pages",
+    "artifacts": "Artifacts",
+    "exhibitions": "Exhibitions",
+    "gallery": "Gallery",
+    "journal": "Scientific Journal",
+    "issues": "Issues",
+    "articles": "Articles",
+    "submissions": "Moderation",
+    "tourism": "Tourism",
+    "packages": "Packages",
+    "bookings": "Bookings",
+    "users": "Users & Roles",
+    "settings": "Settings",
+    "activityLogs": "Activity Logs"
+  },
+  "stats": {
+    "artifacts": "Artifacts",
+    "exhibitions": "Exhibitions",
+    "issues": "Journal Issues",
+    "articles": "Articles",
+    "pendingSubmissions": "Pending Submissions",
+    "tourPackages": "Tour Packages",
+    "bookingsPending": "Pending Bookings",
+    "bookingsConfirmed": "Confirmed Bookings",
+    "bookingsCancelled": "Cancelled Bookings",
+    "monthlyChart": "Monthly Bookings Trend",
+    "recentActivity": "Recent Administrative Activity"
+  }
+}

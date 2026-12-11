@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #faf7f2;
+    color: #1e1b18;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Subtle Khorezm / Central Asian geometric heritage ornament */
+.heritage-pattern {
+  background-color: #14453d;
+  background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.heritage-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c69c4a, transparent);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f2eae0;
+}
+::-webkit-scrollbar-thumb {
+  background: #c69c4a;
+  border-radius: 999px;
+}

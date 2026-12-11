@@ -1,0 +1,29 @@
+{
+  "sectionTitle": "Muzey va madaniy meros",
+  "aboutTitle": "Muzey haqida",
+  "lazgiTitle": "Lazgi merosi",
+  "avestoTitle": "Avesto merosi",
+  "artifactsTitle": "Eksponatlar katalogi",
+  "artifactsSubtitle": "Tarixiy asori-atiqalar, cholg‘ular, liboslar va qo‘lyozmalarni o‘rganing.",
+  "exhibitionsTitle": "Ko‘rgazmalar va tadbirlar",
+  "galleryTitle": "Foto va video galereya",
+  "virtualTourTitle": "Virtual tur (360°)",
+  "virtualTourNotice": "360° interaktiv virtual tur moduli keyingi bosqichda tashqi panorama tizimi bilan ulanishi uchun tayyorlangan. Hozircha ekspozitsiyalar va eksponatlar katalogini ko‘rishingiz mumkin.",
+  "filters": {
+    "allCategories": "Barcha kategoriyalar",
+    "periodPlaceholder": "Tarixiy davr bo‘yicha...",
+    "searchPlaceholder": "Eksponat nomi yoki material bo‘yicha qidirish...",
+    "allStates": "Barcha holatlar",
+    "planned": "Rejalashtirilgan",
+    "ongoing": "Davom etmoqda",
+    "completed": "Yakunlangan"
+  },
+  "detail": {
+    "period": "Tarixiy davr",
+    "origin": "Kelib chiqish joyi",
+    "material": "Material / turi",
+    "category": "Kategoriya",
+    "relatedArtifacts": "Tegishli eksponatlar",
+    "gallery": "Qo‘shimcha suratlar"
+  }
+}

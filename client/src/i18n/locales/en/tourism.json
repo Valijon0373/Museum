@@ -1,0 +1,50 @@
+{
+  "title": "Cultural Tourism & Booking",
+  "subtitle": "Curated heritage itineraries exploring Khorezm, Lazgi, and Avesto with real-time seat booking.",
+  "packagesTitle": "Tour Packages",
+  "bookingTitle": "Online Tour Booking",
+  "checkStatusTitle": "Check Booking Status",
+  "card": {
+    "days": "days",
+    "maxPeople": "Max participants",
+    "destination": "Destination",
+    "bookNow": "Book Now"
+  },
+  "detail": {
+    "itinerary": "Day-by-Day Itinerary",
+    "day": "Day",
+    "included": "Included Services",
+    "excluded": "Not Included",
+    "requirements": "Participant Requirements",
+    "availability": "Available Dates"
+  },
+  "bookingForm": {
+    "selectPackage": "Select a Tour Package",
+    "travelDate": "Travel Date",
+    "peopleCount": "Number of Guests",
+    "fullName": "Full Name",
+    "phone": "Phone Number",
+    "email": "Email (optional)",
+    "note": "Additional Notes",
+    "consent": "I consent to the processing of my personal details for booking administration.",
+    "availableSeats": "Available seats",
+    "unavailable": "Not enough seats available on the selected date",
+    "estimatedTotal": "Estimated Total (verified server-side)",
+    "submitBooking": "Confirm Booking",
+    "successTitle": "Booking Confirmed in Queue!",
+    "bookingCode": "Booking Code",
+    "successNote": "Our tourism coordinator will contact you shortly to finalize your reservation. Please save your booking code."
+  },
+  "statusLookup": {
+    "codeLabel": "Booking Code",
+    "verificationLabel": "Phone number or Email",
+    "checkBtn": "Check Status",
+    "privacyNote": "For privacy protection, both your booking code and phone number or email are required."
+  },
+  "statuses": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled",
+    "completed": "Completed"
+  }
+}

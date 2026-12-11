@@ -1,0 +1,52 @@
+{
+  "title": "Elektron ilmiy jurnal",
+  "subtitle": "Madaniy meros, Lazgi san’ati, Avesto tadqiqotlari va turizm bo‘yicha ilmiy nashr.",
+  "nav": {
+    "overview": "Jurnal bosh sahifasi",
+    "about": "Jurnal haqida",
+    "editorialBoard": "Tahrir hay’ati",
+    "issues": "Sonlar arxivi",
+    "articles": "Maqolalar",
+    "submit": "Maqola yuborish",
+    "ethics": "Nashr etikasi"
+  },
+  "meta": {
+    "issn": "ISSN",
+    "frequency": "Nashr davriyligi",
+    "currentIssue": "Joriy son",
+    "latestArticles": "Oxirgi maqolalar",
+    "volume": "Jild",
+    "issue": "Son",
+    "pages": "Sahifalar",
+    "doi": "DOI",
+    "language": "Maqola tili",
+    "publishedDate": "Nashr sanasi",
+    "authors": "Mualliflar",
+    "abstract": "Annotatsiya",
+    "keywords": "Kalit so‘zlar",
+    "fullText": "To‘liq matn",
+    "citation": "Iqtibos keltirish",
+    "relatedArticles": "O‘xshash maqolalar",
+    "fullIssuePdf": "To‘liq son PDF"
+  },
+  "submitForm": {
+    "title": "Maqola yuborish",
+    "subtitle": "Yuborilgan maqolalar tahririyat ko‘rigidan o‘tganidan so‘ng nashr etiladi.",
+    "articleTitle": "Maqola nomi",
+    "authorName": "Asosiy muallif (F.I.Sh.)",
+    "coAuthors": "Hammualliflar (ixtiyoriy)",
+    "affiliation": "Tashkilot / OTM",
+    "email": "Email manzil",
+    "phone": "Telefon (ixtiyoriy)",
+    "language": "Maqola tili",
+    "scientificField": "Ilmiy yo‘nalish",
+    "abstract": "Annotatsiya",
+    "keywords": "Kalit so‘zlar (vergul bilan)",
+    "file": "Maqola fayli (PDF, DOC, DOCX — max 20 MB)",
+    "additionalNote": "Qo‘shimcha izoh",
+    "ethicsConsent": "Nashr etikasi va mualliflik talablari bilan tanishdim hamda ma’lumotlarni qayta ishlashga roziman.",
+    "successTitle": "Maqolangiz muvaffaqiyatli qabul qilindi!",
+    "submissionCode": "Ro‘yxatdan o‘tish raqami",
+    "successDesc": "Maqolangiz tahririyat moderatsiya navbatiga qo‘shildi. Tekshiruv natijalari haqida email orqali xabar beriladi."
+  }
+}

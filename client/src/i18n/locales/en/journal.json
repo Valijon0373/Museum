@@ -1,0 +1,52 @@
+{
+  "title": "Electronic Scientific Journal",
+  "subtitle": "Peer-reviewed digital journal on cultural heritage, Lazgi studies, Avesta research, and tourism.",
+  "nav": {
+    "overview": "Journal Home",
+    "about": "About Journal",
+    "editorialBoard": "Editorial Board",
+    "issues": "Issues Archive",
+    "articles": "Articles",
+    "submit": "Submit Manuscript",
+    "ethics": "Publishing Ethics"
+  },
+  "meta": {
+    "issn": "ISSN",
+    "frequency": "Frequency",
+    "currentIssue": "Current Issue",
+    "latestArticles": "Latest Articles",
+    "volume": "Volume",
+    "issue": "Issue",
+    "pages": "Pages",
+    "doi": "DOI",
+    "language": "Article Language",
+    "publishedDate": "Publication Date",
+    "authors": "Authors",
+    "abstract": "Abstract",
+    "keywords": "Keywords",
+    "fullText": "Full Text",
+    "citation": "How to Cite",
+    "relatedArticles": "Related Articles",
+    "fullIssuePdf": "Full Issue PDF"
+  },
+  "submitForm": {
+    "title": "Submit a Manuscript",
+    "subtitle": "Submitted manuscripts undergo editorial screening and peer review prior to publication.",
+    "articleTitle": "Manuscript Title",
+    "authorName": "Corresponding Author",
+    "coAuthors": "Co-authors (optional)",
+    "affiliation": "Institution / Affiliation",
+    "email": "Email Address",
+    "phone": "Phone (optional)",
+    "language": "Manuscript Language",
+    "scientificField": "Research Area",
+    "abstract": "Abstract",
+    "keywords": "Keywords (comma-separated)",
+    "file": "Manuscript File (PDF, DOC, DOCX — max 20 MB)",
+    "additionalNote": "Cover Note / Comments",
+    "ethicsConsent": "I have read and accept the publishing ethics guidelines and consent to editorial review.",
+    "successTitle": "Manuscript Submitted Successfully!",
+    "submissionCode": "Submission Code",
+    "successDesc": "Your manuscript has entered our editorial moderation queue. You will be notified of updates via email."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Панель управления",
+  "loginTitle": "Вход в админ-панель",
+  "loginSubtitle": "Система управления контентом и бронированиями LAZGI & AVESTO MUSEUM",
+  "email": "Email",
+  "password": "Пароль",
+  "signIn": "Войти",
+  "logout": "Выйти",
+  "nav": {
+    "dashboard": "Дашборд",
+    "museum": "Музей",
+    "museumPages": "Страницы",
+    "artifacts": "Экспонаты",
+    "exhibitions": "Выставки",
+    "gallery": "Галерея",
+    "journal": "Научный журнал",
+    "issues": "Выпуски",
+    "articles": "Статьи",
+    "submissions": "Модерация",
+    "tourism": "Туризм",
+    "packages": "Пакеты",
+    "bookings": "Бронирования",
+    "users": "Пользователи",
+    "settings": "Настройки",
+    "activityLogs": "Журнал действий"
+  },
+  "stats": {
+    "artifacts": "Экспонаты",
+    "exhibitions": "Выставки",
+    "issues": "Выпуски журнала",
+    "articles": "Статьи",
+    "pendingSubmissions": "Новые рукописи",
+    "tourPackages": "Турпакеты",
+    "bookingsPending": "Новые брони",
+    "bookingsConfirmed": "Подтверждённые",
+    "bookingsCancelled": "Отменённые",
+    "monthlyChart": "Динамика бронирований по месяцам",
+    "recentActivity": "Последние действия администраторов"
+  }
+}

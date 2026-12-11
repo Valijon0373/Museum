@@ -1,0 +1,91 @@
+import { useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { toast } from 'sonner';
+import { Landmark, Lock } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+
+const loginSchema = z.object({
+  email: z.string().email('Valid email is required'),
+  password: z.string().min(6, 'Password must be at least 6 characters'),
+});
+
+type LoginForm = z.infer<typeof loginSchema>;
+
+export function AdminLoginPage() {
+  const { t } = useTranslation('admin');
+  const { login, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo =
+    (location.state as { from?: string } | null)?.from || '/admin/dashboard';
+
+  useEffect(() => {
+    if (isAuthenticated) navigate(redirectTo, { replace: true });
+  }, [isAuthenticated, navigate, redirectTo]);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginForm>({
+    resolver: zodResolver(loginSchema),
+  });
+
+  const onSubmit = async (values: LoginForm) => {
+    try {
+      await login(values.email, values.password);
+      toast.success('Signed in');
+      navigate(redirectTo, { replace: true });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Login failed');
+    }
+  };
+
+  return (
+    <div className="heritage-pattern flex min-h-screen items-center justify-center p-4">
+      <Card className="w-full max-w-md border-goldAccent-400/40 bg-sand-50 p-8 shadow-2xl">
+        <div className="mb-6 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-emeraldHeritage-800 text-goldAccent-400">
+            <Landmark className="h-6 w-6" />
+          </div>
+          <h1 className="font-serif text-3xl font-bold text-emeraldHeritage-800">
+            {t('loginTitle')}
+          </h1>
+          <p className="mt-1 text-xs text-ink-muted">{t('loginSubtitle')}</p>
+        </div>
+
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+          <div>
+            <label className="mb-1 block text-sm font-medium">{t('email')}</label>
+            <Input type="email" autoComplete="email" {...register('email')} />
+            {errors.email && <p className="mt-1 text-xs text-red-700">{errors.email.message}</p>}
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium">{t('password')}</label>
+            <Input type="password" autoComplete="current-password" {...register('password')} />
+            {errors.password && (
+              <p className="mt-1 text-xs text-red-700">{errors.password.message}</p>
+            )}
+          </div>
+          <Button type="submit" variant="gold" size="lg" className="w-full" disabled={isSubmitting}>
+            <Lock className="h-4 w-4" />
+            {isSubmitting ? '...' : t('signIn')}
+          </Button>
+        </form>
+
+        <div className="mt-6 text-center text-xs text-ink-subtle">
+          <Link to="/uz" className="hover:text-emeraldHeritage-700 hover:underline">
+            ← Public Website
+          </Link>
+        </div>
+      </Card>
+    </div>
+  );
+}

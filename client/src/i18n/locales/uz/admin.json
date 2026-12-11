@@ -1,0 +1,40 @@
+{
+  "title": "Boshqaruv paneli",
+  "loginTitle": "Admin panelga kirish",
+  "loginSubtitle": "LAZGI & AVESTO MUSEUM kontent va bronlarni boshqarish tizimi",
+  "email": "Email",
+  "password": "Parol",
+  "signIn": "Kirish",
+  "logout": "Chiqish",
+  "nav": {
+    "dashboard": "Dashboard",
+    "museum": "Muzey",
+    "museumPages": "Sahifalar",
+    "artifacts": "Eksponatlar",
+    "exhibitions": "Ko‘rgazmalar",
+    "gallery": "Galereya",
+    "journal": "Ilmiy jurnal",
+    "issues": "Sonlar",
+    "articles": "Maqolalar",
+    "submissions": "Moderatsiya",
+    "tourism": "Turizm",
+    "packages": "Paketlar",
+    "bookings": "Bronlar",
+    "users": "Foydalanuvchilar",
+    "settings": "Sozlamalar",
+    "activityLogs": "Faoliyat jurnali"
+  },
+  "stats": {
+    "artifacts": "Eksponatlar",
+    "exhibitions": "Ko‘rgazmalar",
+    "issues": "Jurnal sonlari",
+    "articles": "Maqolalar",
+    "pendingSubmissions": "Kutilayotgan maqolalar",
+    "tourPackages": "Turistik paketlar",
+    "bookingsPending": "Yangi bronlar",
+    "bookingsConfirmed": "Tasdiqlangan bronlar",
+    "bookingsCancelled": "Bekor qilingan bronlar",
+    "monthlyChart": "Oylar bo‘yicha bronlar statistikasi",
+    "recentActivity": "Oxirgi admin faoliyati"
+  }
+}

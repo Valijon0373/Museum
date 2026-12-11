@@ -1,0 +1,62 @@
+{
+  "brand": "LAZGI & AVESTO MUZEYI",
+  "nav": {
+    "home": "Bosh sahifa",
+    "museum": "Muzey",
+    "lazgi": "Lazgi merosi",
+    "avesto": "Avesto merosi",
+    "artifacts": "Eksponatlar",
+    "exhibitions": "Ko‘rgazmalar",
+    "gallery": "Galereya",
+    "virtualTour": "Virtual tur",
+    "journal": "Ilmiy jurnal",
+    "tourism": "Turizm",
+    "booking": "Sayohat bron qilish",
+    "adminPanel": "Admin panel"
+  },
+  "actions": {
+    "exploreMuseum": "Muzeyni ko‘rish",
+    "bookTour": "Sayohatni bron qilish",
+    "viewDetails": "Batafsil",
+    "viewAll": "Barchasini ko‘rish",
+    "search": "Qidirish...",
+    "filter": "Filtrlash",
+    "reset": "Tozalash",
+    "back": "Orqaga",
+    "downloadPdf": "PDF yuklab olish",
+    "submit": "Yuborish",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "delete": "O‘chirish",
+    "edit": "Tahrirlash",
+    "create": "Yaratish",
+    "retry": "Qayta urinish",
+    "goHome": "Bosh sahifaga qaytish"
+  },
+  "states": {
+    "loading": "Yuklanmoqda...",
+    "emptyTitle": "Ma’lumot topilmadi",
+    "emptyDesc": "Hozircha bu bo‘limda mos kontent mavjud emas.",
+    "errorTitle": "Xatolik yuz berdi",
+    "errorDesc": "Ma’lumotlarni yuklashda muammo yuzaga keldi. Iltimos, qayta urinib ko‘ring.",
+    "demoBadge": "Namunaviy kontent",
+    "notConfigured": "Admin panelda belgilanadi"
+  },
+  "footer": {
+    "aboutText": "Lazgi va Avesto madaniy merosini raqamlashtirish, ilmiy tadqiqotlarni nashr etish va madaniy turizmni rivojlantirish platformasi.",
+    "quickLinks": "Tezkor havolalar",
+    "modules": "Platforma bo‘limlari",
+    "contact": "Aloqa ma’lumotlari",
+    "addressLabel": "Manzil",
+    "hoursLabel": "Ish vaqti",
+    "rights": "Barcha huquqlar himoyalangan."
+  },
+  "errors": {
+    "notFoundTitle": "404 — Sahifa topilmadi",
+    "notFoundDesc": "Siz qidirgan sahifa mavjud emas yoki ko‘chirilgan.",
+    "forbiddenTitle": "403 — Ruxsat yo‘q",
+    "forbiddenDesc": "Ushbu bo‘limga kirish uchun yetarli huquqlar mavjud emas.",
+    "serverErrorTitle": "500 — Kutilmagan xatolik",
+    "serverErrorDesc": "Sahifani ko‘rsatishda texnik xatolik yuz berdi."
+  }
+}

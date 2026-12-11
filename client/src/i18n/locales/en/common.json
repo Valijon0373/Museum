@@ -1,0 +1,62 @@
+{
+  "brand": "LAZGI & AVESTO MUSEUM",
+  "nav": {
+    "home": "Home",
+    "museum": "Museum",
+    "lazgi": "Lazgi Heritage",
+    "avesto": "Avesto Heritage",
+    "artifacts": "Artifacts",
+    "exhibitions": "Exhibitions",
+    "gallery": "Gallery",
+    "virtualTour": "Virtual Tour",
+    "journal": "Scientific Journal",
+    "tourism": "Tourism",
+    "booking": "Book a Tour",
+    "adminPanel": "Admin Panel"
+  },
+  "actions": {
+    "exploreMuseum": "Explore Museum",
+    "bookTour": "Book a Tour",
+    "viewDetails": "View Details",
+    "viewAll": "View All",
+    "search": "Search...",
+    "filter": "Filter",
+    "reset": "Reset",
+    "back": "Back",
+    "downloadPdf": "Download PDF",
+    "submit": "Submit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "retry": "Retry",
+    "goHome": "Back to Home"
+  },
+  "states": {
+    "loading": "Loading...",
+    "emptyTitle": "No records found",
+    "emptyDesc": "There is currently no matching content in this section.",
+    "errorTitle": "Something went wrong",
+    "errorDesc": "Failed to load data. Please try again.",
+    "demoBadge": "Sample Content",
+    "notConfigured": "Configurable in Admin Panel"
+  },
+  "footer": {
+    "aboutText": "A digital cultural platform uniting Lazgi & Avesto heritage preservation, scholarly publishing, and curated cultural tourism.",
+    "quickLinks": "Quick Links",
+    "modules": "Platform Modules",
+    "contact": "Contact Information",
+    "addressLabel": "Address",
+    "hoursLabel": "Visiting Hours",
+    "rights": "All rights reserved."
+  },
+  "errors": {
+    "notFoundTitle": "404 — Page Not Found",
+    "notFoundDesc": "The page you are looking for does not exist or has been moved.",
+    "forbiddenTitle": "403 — Access Denied",
+    "forbiddenDesc": "You do not have sufficient permissions to view this page.",
+    "serverErrorTitle": "500 — Unexpected Error",
+    "serverErrorDesc": "An unexpected technical error occurred while rendering this page."
+  }
+}
