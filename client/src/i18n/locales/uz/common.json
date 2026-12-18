@@ -1,22 +1,12 @@
 {
-  "brand": "LAZGI & AVESTO MUZEYI",
+  "brand": "LAZGI & AVESTO",
   "nav": {
     "home": "Bosh sahifa",
-    "museum": "Muzey",
-    "lazgi": "Lazgi merosi",
-    "avesto": "Avesto merosi",
-    "artifacts": "Eksponatlar",
-    "exhibitions": "Ko‘rgazmalar",
-    "gallery": "Galereya",
-    "virtualTour": "Virtual tur",
     "journal": "Ilmiy jurnal",
-    "tourism": "Turizm",
-    "booking": "Sayohat bron qilish",
     "adminPanel": "Admin panel"
   },
   "actions": {
-    "exploreMuseum": "Muzeyni ko‘rish",
-    "bookTour": "Sayohatni bron qilish",
+    "exploreJournal": "Ilmiy jurnalni ko‘rish",
     "viewDetails": "Batafsil",
     "viewAll": "Barchasini ko‘rish",
     "search": "Qidirish...",
@@ -43,9 +33,8 @@
     "notConfigured": "Admin panelda belgilanadi"
   },
   "footer": {
-    "aboutText": "Lazgi va Avesto madaniy merosini raqamlashtirish, ilmiy tadqiqotlarni nashr etish va madaniy turizmni rivojlantirish platformasi.",
+    "aboutText": "Lazgi va Avesto madaniy merosi bo‘yicha ilmiy tadqiqotlarni nashr etish va ommalashtirishga mo‘ljallangan elektron ilmiy jurnal platformasi.",
     "quickLinks": "Tezkor havolalar",
-    "modules": "Platforma bo‘limlari",
     "contact": "Aloqa ma’lumotlari",
     "addressLabel": "Manzil",
     "hoursLabel": "Ish vaqti",

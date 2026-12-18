@@ -1,11 +1,7 @@
 import { env } from '../config/env.js';
 
 export interface NotificationEvent {
-  type:
-    | 'booking_created_admin'
-    | 'booking_created_customer'
-    | 'booking_status_changed'
-    | 'submission_created_admin';
+  type: 'submission_created_admin';
   recipientEmail?: string | null;
   subject: string;
   message: string;
@@ -15,7 +11,7 @@ export interface NotificationEvent {
 /**
  * Pluggable notification dispatcher supporting Telegram Bot API and Email (SMTP hook).
  * Gracefully succeeds with a server log when external integrations are not configured,
- * ensuring core booking and submission flows never fail due to missing third-party keys.
+ * ensuring core submission flows never fail due to missing third-party keys.
  */
 export async function dispatchNotification(event: NotificationEvent): Promise<{
   delivered: boolean;
@@ -27,7 +23,7 @@ export async function dispatchNotification(event: NotificationEvent): Promise<{
   if (
     env.telegramBotToken &&
     env.telegramAdminChatId &&
-    (event.type === 'booking_created_admin' || event.type === 'submission_created_admin')
+    event.type === 'submission_created_admin'
   ) {
     try {
       const resp = await fetch(

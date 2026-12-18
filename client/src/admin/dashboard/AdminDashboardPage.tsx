@@ -12,12 +12,10 @@ import {
 } from 'recharts';
 import {
   BookOpen,
-  CalendarCheck,
   CheckCircle2,
   Clock,
-  Compass,
   FileCheck2,
-  Landmark,
+  FileText,
   XCircle,
 } from 'lucide-react';
 import { adminService } from '@/services/adminService';
@@ -67,75 +65,63 @@ export function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label={t('stats.artifacts')}
-          value={c.artifactsTotal}
-          sub={`${c.artifactsPublished} published`}
-          icon={<Landmark className="h-5 w-5" />}
-        />
-        <StatCard
-          label={t('stats.exhibitions')}
-          value={c.exhibitionsTotal}
-          sub={`${c.exhibitionsOngoing} ongoing`}
-          icon={<CalendarCheck className="h-5 w-5" />}
-        />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
           label={t('stats.issues')}
           value={c.issuesTotal}
-          sub={`${c.articlesTotal} ${t('stats.articles').toLowerCase()}`}
+          sub={`${c.issuesPublished} published`}
           icon={<BookOpen className="h-5 w-5" />}
+        />
+        <StatCard
+          label={t('stats.articles')}
+          value={c.articlesTotal}
+          sub={`${c.articlesPublished} published`}
+          icon={<FileText className="h-5 w-5" />}
         />
         <StatCard
           label={t('stats.pendingSubmissions')}
           value={c.submissionsPending}
           sub={`${c.submissionsTotal} total`}
-          icon={<FileCheck2 className="h-5 w-5" />}
-        />
-        <StatCard
-          label={t('stats.tourPackages')}
-          value={c.packagesTotal}
-          sub={`${c.packagesPublished} published`}
-          icon={<Compass className="h-5 w-5" />}
-        />
-        <StatCard
-          label={t('stats.bookingsPending')}
-          value={c.bookingsPending}
           icon={<Clock className="h-5 w-5 text-amber-700" />}
         />
         <StatCard
-          label={t('stats.bookingsConfirmed')}
-          value={c.bookingsConfirmed}
+          label={t('stats.submissionsAccepted')}
+          value={c.submissionsAccepted}
+          icon={<FileCheck2 className="h-5 w-5 text-emeraldHeritage-700" />}
+        />
+        <StatCard
+          label={t('stats.submissionsPublished')}
+          value={c.submissionsPublished}
           icon={<CheckCircle2 className="h-5 w-5 text-emerald-700" />}
         />
         <StatCard
-          label={t('stats.bookingsCancelled')}
-          value={c.bookingsCancelled}
+          label={t('stats.submissionsRejected')}
+          value={c.submissionsRejected}
           icon={<XCircle className="h-5 w-5 text-red-700" />}
         />
       </div>
 
-      {/* Monthly Bookings Chart (Real PostgreSQL Data) */}
+      {/* Monthly Submissions Chart (Real PostgreSQL Data) */}
       <Card className="p-6">
         <h2 className="mb-4 font-serif text-2xl font-bold text-emeraldHeritage-800">
           {t('stats.monthlyChart')}
         </h2>
-        {data.monthlyBookings.length === 0 ? (
+        {data.monthlySubmissions.length === 0 ? (
           <p className="py-12 text-center text-sm text-ink-muted">
-            No booking records in PostgreSQL yet. New bookings will appear here automatically.
+            No manuscript submissions in PostgreSQL yet. New submissions will appear here automatically.
           </p>
         ) : (
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.monthlyBookings}>
+              <BarChart data={data.monthlySubmissions}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e8dccb" />
                 <XAxis dataKey="month" fontSize={12} />
                 <YAxis allowDecimals={false} fontSize={12} />
                 <Tooltip />
                 <Legend />
                 <Bar dataKey="total" name="Total" fill="#14453d" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="confirmed" name="Confirmed" fill="#c69c4a" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="cancelled" name="Cancelled" fill="#b91c1c" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="published" name="Accepted / Published" fill="#c69c4a" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="rejected" name="Rejected" fill="#b91c1c" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -4,14 +4,7 @@ import { UserRole } from '@/hooks/useAuth';
 export interface SiteSettingsMap {
   homepage_blocks?: {
     showHero?: boolean;
-    showAbout?: boolean;
-    showLazgi?: boolean;
-    showAvesto?: boolean;
-    showFeaturedArtifacts?: boolean;
-    showExhibitions?: boolean;
     showLatestJournal?: boolean;
-    showFeaturedTours?: boolean;
-    showGallery?: boolean;
   };
   contact?: {
     address_uz?: string;
@@ -40,29 +33,21 @@ export interface SiteSettingsMap {
 
 export interface DashboardStats {
   counts: {
-    artifactsTotal: number;
-    artifactsPublished: number;
-    exhibitionsTotal: number;
-    exhibitionsOngoing: number;
     issuesTotal: number;
     issuesPublished: number;
     articlesTotal: number;
     articlesPublished: number;
     submissionsTotal: number;
     submissionsPending: number;
-    packagesTotal: number;
-    packagesPublished: number;
-    bookingsTotal: number;
-    bookingsPending: number;
-    bookingsConfirmed: number;
-    bookingsCancelled: number;
-    bookingsCompleted: number;
+    submissionsAccepted: number;
+    submissionsRejected: number;
+    submissionsPublished: number;
   };
-  monthlyBookings: Array<{
+  monthlySubmissions: Array<{
     month: string;
     total: number;
-    confirmed: number;
-    cancelled: number;
+    published: number;
+    rejected: number;
   }>;
   recentActivity: Array<{
     id: string;

@@ -1,22 +1,12 @@
 {
-  "brand": "LAZGI & AVESTO MUSEUM",
+  "brand": "LAZGI & AVESTO",
   "nav": {
     "home": "Home",
-    "museum": "Museum",
-    "lazgi": "Lazgi Heritage",
-    "avesto": "Avesto Heritage",
-    "artifacts": "Artifacts",
-    "exhibitions": "Exhibitions",
-    "gallery": "Gallery",
-    "virtualTour": "Virtual Tour",
     "journal": "Scientific Journal",
-    "tourism": "Tourism",
-    "booking": "Book a Tour",
     "adminPanel": "Admin Panel"
   },
   "actions": {
-    "exploreMuseum": "Explore Museum",
-    "bookTour": "Book a Tour",
+    "exploreJournal": "Explore Journal",
     "viewDetails": "View Details",
     "viewAll": "View All",
     "search": "Search...",
@@ -43,12 +33,11 @@
     "notConfigured": "Configurable in Admin Panel"
   },
   "footer": {
-    "aboutText": "A digital cultural platform uniting Lazgi & Avesto heritage preservation, scholarly publishing, and curated cultural tourism.",
+    "aboutText": "An electronic scientific journal platform dedicated to scholarly publishing on Lazgi & Avesto cultural heritage.",
     "quickLinks": "Quick Links",
-    "modules": "Platform Modules",
     "contact": "Contact Information",
     "addressLabel": "Address",
-    "hoursLabel": "Visiting Hours",
+    "hoursLabel": "Working Hours",
     "rights": "All rights reserved."
   },
   "errors": {

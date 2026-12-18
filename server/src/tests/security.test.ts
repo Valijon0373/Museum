@@ -25,15 +25,14 @@ describe('Security & Utility Tests', () => {
     expect(verifySignedFileToken(path, expires, 'tampered_signature')).toBe(false);
   });
 
-  it('blocks unauthenticated access to all Admin, Moderation, and Booking management endpoints', async () => {
+  it('blocks unauthenticated access to all Admin and Editorial Moderation endpoints', async () => {
     const protectedEndpoints = [
       { method: 'get' as const, path: '/api/admin/dashboard' },
       { method: 'get' as const, path: '/api/admin/users' },
       { method: 'get' as const, path: '/api/admin/activity-logs' },
       { method: 'get' as const, path: '/api/journal/submissions' },
-      { method: 'get' as const, path: '/api/tourism/bookings' },
-      { method: 'post' as const, path: '/api/museum/artifacts' },
-      { method: 'post' as const, path: '/api/tourism/packages' },
+      { method: 'post' as const, path: '/api/journal/issues' },
+      { method: 'post' as const, path: '/api/journal/articles' },
     ];
 
     for (const ep of protectedEndpoints) {
@@ -42,17 +41,15 @@ describe('Security & Utility Tests', () => {
     }
   });
 
-  it('rejects invalid booking payload on server-side Zod validation', async () => {
-    const res = await request(app).post('/api/tourism/bookings').send({
-      package_id: 'not-a-uuid',
-      customer_name: 'A',
-      customer_phone: '123',
-      travel_date: 'invalid-date',
-      people_count: 0,
-      consent_accepted: false,
-    });
-    expect(res.status).toBe(400);
-    expect(res.body.code).toBe('BAD_REQUEST');
+  it('returns 404 for removed museum and tourism API endpoints', async () => {
+    const museumRes = await request(app).get('/api/museum/artifacts');
+    expect(museumRes.status).toBe(404);
+
+    const tourismRes = await request(app).get('/api/tourism/packages');
+    expect(tourismRes.status).toBe(404);
+
+    const bookingRes = await request(app).post('/api/tourism/bookings').send({});
+    expect(bookingRes.status).toBe(404);
   });
 
   it('serves robots.txt disallowing admin and private storage routes', async () => {

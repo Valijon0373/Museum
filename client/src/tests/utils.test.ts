@@ -20,8 +20,8 @@ describe('Frontend Localization & Formatting Utilities', () => {
   });
 
   it('resolves local, relative, and remote media URLs safely', () => {
-    expect(resolveMediaUrl('/images/hero-museum.jpg')).toBe('/images/hero-museum.jpg');
-    expect(resolveMediaUrl('museum-media/item.jpg')).toBe('/uploads/museum-media/item.jpg');
+    expect(resolveMediaUrl('/images/avesto-heritage.jpg')).toBe('/images/avesto-heritage.jpg');
+    expect(resolveMediaUrl('site-media/item.jpg')).toBe('/uploads/site-media/item.jpg');
     expect(resolveMediaUrl('https://cdn.example.com/a.jpg')).toBe('https://cdn.example.com/a.jpg');
   });
 });

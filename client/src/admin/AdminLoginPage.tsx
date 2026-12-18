@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
-import { Landmark, Lock } from 'lucide-react';
+import { Lock, ShieldCheck } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -53,7 +53,7 @@ export function AdminLoginPage() {
       <Card className="w-full max-w-md border-goldAccent-400/40 bg-sand-50 p-8 shadow-2xl">
         <div className="mb-6 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-emeraldHeritage-800 text-goldAccent-400">
-            <Landmark className="h-6 w-6" />
+            <ShieldCheck className="h-6 w-6" />
           </div>
           <h1 className="font-serif text-3xl font-bold text-emeraldHeritage-800">
             {t('loginTitle')}

@@ -17,20 +17,18 @@ import { buildSignedDownloadUrl, verifySignedFileToken } from '../../utils/signe
 export const storageRouter = Router();
 
 const PUBLIC_BUCKETS: StorageBucket[] = [
-  'museum-media',
+  'site-media',
   'journal-pdfs',
   'journal-covers',
-  'tourism-media',
   'user-avatars',
 ];
 
 const BUCKET_ALLOWED_ROLES: Record<StorageBucket, string[]> = {
-  'museum-media': ['super_admin', 'museum_admin', 'content_editor'],
+  'site-media': ['super_admin', 'content_editor'],
   'journal-covers': ['super_admin', 'journal_editor', 'content_editor'],
   'journal-pdfs': ['super_admin', 'journal_editor'],
   'article-submissions': ['super_admin', 'journal_editor'],
-  'tourism-media': ['super_admin', 'tourism_manager', 'content_editor'],
-  'user-avatars': ['super_admin', 'museum_admin', 'journal_editor', 'tourism_manager', 'content_editor'],
+  'user-avatars': ['super_admin', 'journal_editor', 'content_editor'],
 };
 
 storageRouter.post('/upload/:bucket', requireAuth, (req, res, next) => {
@@ -158,49 +156,11 @@ storageRouter.get('/private/:mediaId', async (req, res, next) => {
   }
 });
 
-// List public gallery media (never exposes private `article-submissions`)
-storageRouter.get('/gallery', async (req, res, next) => {
-  try {
-    const category = typeof req.query.category === 'string' ? req.query.category : undefined;
-    const fileType = typeof req.query.fileType === 'string' ? req.query.fileType : undefined;
-
-    const params: unknown[] = [];
-    const conditions = [`is_public = TRUE`, `bucket = 'museum-media'`];
-
-    if (category && category !== 'all') {
-      params.push(category);
-      conditions.push(`category = $${params.length}`);
-    }
-    if (fileType && fileType !== 'all') {
-      params.push(fileType);
-      conditions.push(`file_type = $${params.length}`);
-    }
-
-    const result = await query(
-      `SELECT id, bucket, file_name, file_path, file_type, mime_type, file_size, alt_text, category, created_at
-       FROM media
-       WHERE ${conditions.join(' AND ')}
-       ORDER BY created_at DESC
-       LIMIT 120`,
-      params
-    );
-
-    const items = result.rows.map((r) => ({
-      ...r,
-      url: `/uploads/${r.file_path}`,
-    }));
-
-    res.json({ items });
-  } catch (err) {
-    next(err);
-  }
-});
-
 // Delete media (Admin only)
 storageRouter.delete(
   '/:id',
   requireAuth,
-  requireRoles('super_admin', 'museum_admin', 'journal_editor', 'tourism_manager'),
+  requireRoles('super_admin', 'journal_editor'),
   async (req, res, next) => {
     try {
       const m = await query<{ id: string; file_path: string; bucket: string }>(

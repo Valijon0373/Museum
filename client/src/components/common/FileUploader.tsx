@@ -5,10 +5,9 @@ import { api } from '@/lib/api';
 
 interface FileUploaderProps {
   bucket:
-    | 'museum-media'
+    | 'site-media'
     | 'journal-pdfs'
     | 'journal-covers'
-    | 'tourism-media'
     | 'user-avatars';
   accept: string;
   label?: string;

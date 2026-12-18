@@ -3,14 +3,6 @@ import { PublicLayout } from '@/components/layout/PublicLayout';
 import { HomePage } from '@/pages/HomePage';
 import { ForbiddenPage, NotFoundPage } from '@/pages/ErrorPages';
 import {
-  ArtifactDetailPage,
-  ArtifactsListPage,
-  ExhibitionsPage,
-  GalleryPage,
-  MuseumStaticPage,
-  VirtualTourPage,
-} from '@/modules/museum/pages/MuseumPages';
-import {
   ArticleDetailPage,
   JournalArticlesPage,
   JournalHomePage,
@@ -19,31 +11,15 @@ import {
   JournalIssuesPage,
   SubmitArticlePage,
 } from '@/modules/journal/pages/JournalPages';
-import {
-  BookingPage,
-  BookingSuccessPage,
-  TourPackageDetailPage,
-  TourPackagesPage,
-} from '@/modules/tourism/pages/TourismPages';
 import { AdminLayout, RoleGuard } from '@/admin/layout/AdminLayout';
 import { AdminLoginPage } from '@/admin/AdminLoginPage';
 import { AdminDashboardPage } from '@/admin/dashboard/AdminDashboardPage';
-import {
-  AdminArtifactsView,
-  AdminExhibitionsView,
-  AdminGalleryView,
-  AdminMuseumPagesView,
-} from '@/admin/museum/AdminMuseumPages';
 import {
   AdminJournalArticlesView,
   AdminJournalIssuesView,
   AdminJournalSettingsView,
   AdminSubmissionsView,
 } from '@/admin/journal/AdminJournalPages';
-import {
-  AdminBookingsView,
-  AdminTourPackagesView,
-} from '@/admin/tourism/AdminTourismPages';
 import {
   AdminActivityLogsView,
   AdminSettingsView,
@@ -61,38 +37,6 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
 
-      // Museum Module
-      {
-        path: 'museum',
-        element: <MuseumStaticPage slug="about-museum" fallbackTitleKey="aboutTitle" />,
-      },
-      {
-        path: 'museum/lazgi',
-        element: (
-          <MuseumStaticPage
-            slug="lazgi"
-            fallbackTitleKey="lazgiTitle"
-            showRelatedArtifacts
-            showRelatedArticles
-          />
-        ),
-      },
-      {
-        path: 'museum/avesto',
-        element: (
-          <MuseumStaticPage
-            slug="avesto"
-            fallbackTitleKey="avestoTitle"
-            showRelatedArtifacts
-          />
-        ),
-      },
-      { path: 'museum/exhibitions', element: <ExhibitionsPage /> },
-      { path: 'museum/artifacts', element: <ArtifactsListPage /> },
-      { path: 'museum/artifacts/:slug', element: <ArtifactDetailPage /> },
-      { path: 'museum/gallery', element: <GalleryPage /> },
-      { path: 'museum/virtual-tour', element: <VirtualTourPage /> },
-
       // Electronic Scientific Journal Module
       { path: 'journal', element: <JournalHomePage /> },
       { path: 'journal/about', element: <JournalInfoSubPage section="about" /> },
@@ -106,13 +50,6 @@ export const router = createBrowserRouter([
       { path: 'journal/articles/:slug', element: <ArticleDetailPage /> },
       { path: 'journal/submit', element: <SubmitArticlePage /> },
       { path: 'journal/publishing-ethics', element: <JournalInfoSubPage section="ethics" /> },
-
-      // Tourism & Booking Module
-      { path: 'tourism', element: <TourPackagesPage /> },
-      { path: 'tourism/packages', element: <TourPackagesPage /> },
-      { path: 'tourism/packages/:slug', element: <TourPackageDetailPage /> },
-      { path: 'tourism/booking', element: <BookingPage /> },
-      { path: 'tourism/booking/success', element: <BookingSuccessPage /> },
     ],
   },
 
@@ -124,41 +61,6 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="/admin/dashboard" replace /> },
       { path: 'dashboard', element: <AdminDashboardPage /> },
-
-      // Museum CMS
-      { path: 'museum', element: <Navigate to="/admin/museum/artifacts" replace /> },
-      {
-        path: 'museum/pages',
-        element: (
-          <RoleGuard allowedRoles={['museum_admin', 'content_editor']}>
-            <AdminMuseumPagesView />
-          </RoleGuard>
-        ),
-      },
-      {
-        path: 'museum/artifacts',
-        element: (
-          <RoleGuard allowedRoles={['museum_admin', 'content_editor']}>
-            <AdminArtifactsView />
-          </RoleGuard>
-        ),
-      },
-      {
-        path: 'museum/exhibitions',
-        element: (
-          <RoleGuard allowedRoles={['museum_admin', 'content_editor']}>
-            <AdminExhibitionsView />
-          </RoleGuard>
-        ),
-      },
-      {
-        path: 'museum/gallery',
-        element: (
-          <RoleGuard allowedRoles={['museum_admin', 'content_editor']}>
-            <AdminGalleryView />
-          </RoleGuard>
-        ),
-      },
 
       // Journal CMS
       {
@@ -194,25 +96,6 @@ export const router = createBrowserRouter([
         ),
       },
 
-      // Tourism CMS
-      { path: 'tourism', element: <Navigate to="/admin/tourism/packages" replace /> },
-      {
-        path: 'tourism/packages',
-        element: (
-          <RoleGuard allowedRoles={['tourism_manager']}>
-            <AdminTourPackagesView />
-          </RoleGuard>
-        ),
-      },
-      {
-        path: 'tourism/bookings',
-        element: (
-          <RoleGuard allowedRoles={['tourism_manager']}>
-            <AdminBookingsView />
-          </RoleGuard>
-        ),
-      },
-
       // System CMS
       {
         path: 'users',
@@ -225,7 +108,7 @@ export const router = createBrowserRouter([
       {
         path: 'settings',
         element: (
-          <RoleGuard allowedRoles={['super_admin', 'museum_admin']}>
+          <RoleGuard allowedRoles={['super_admin']}>
             <AdminSettingsView />
           </RoleGuard>
         ),
@@ -233,7 +116,7 @@ export const router = createBrowserRouter([
       {
         path: 'activity-logs',
         element: (
-          <RoleGuard allowedRoles={['super_admin', 'museum_admin', 'journal_editor', 'tourism_manager']}>
+          <RoleGuard allowedRoles={['super_admin', 'journal_editor']}>
             <AdminActivityLogsView />
           </RoleGuard>
         ),

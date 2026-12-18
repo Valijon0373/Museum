@@ -3,9 +3,7 @@ import { api, clearAuthTokens, getAccessToken, getRefreshToken, setAuthTokens } 
 
 export type UserRole =
   | 'super_admin'
-  | 'museum_admin'
   | 'journal_editor'
-  | 'tourism_manager'
   | 'content_editor';
 
 export interface AuthUser {

@@ -4,6 +4,6 @@ import { createApp } from './app.js';
 const app = createApp();
 
 app.listen(env.port, () => {
-  console.log(`[Server] LAZGI & AVESTO MUSEUM API running on http://localhost:${env.port}`);
+  console.log(`[Server] LAZGI & AVESTO API running on http://localhost:${env.port}`);
   console.log(`[Server] Environment: ${env.nodeEnv}`);
 });

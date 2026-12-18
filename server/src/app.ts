@@ -11,10 +11,8 @@ import { ensureUploadDirs } from './middleware/upload.js';
 import { adminRouter } from './modules/admin/admin.routes.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { journalRouter } from './modules/journal/journal.routes.js';
-import { museumRouter } from './modules/museum/museum.routes.js';
 import { seoRouter } from './modules/seo/seo.routes.js';
 import { PUBLIC_BUCKETS, storageRouter } from './modules/storage/storage.routes.js';
-import { tourismRouter } from './modules/tourism/tourism.routes.js';
 
 export function createApp() {
   ensureUploadDirs();
@@ -67,9 +65,7 @@ export function createApp() {
   // Domain API routers
   app.use('/api/auth', authRouter);
   app.use('/api/storage', storageRouter);
-  app.use('/api/museum', museumRouter);
   app.use('/api/journal', journalRouter);
-  app.use('/api/tourism', tourismRouter);
   app.use('/api/admin', adminRouter);
 
   // 404 for unknown API routes

@@ -12,9 +12,7 @@ import { formatLocalizedDate } from '@/lib/utils';
 
 const ALL_ROLES: UserRole[] = [
   'super_admin',
-  'museum_admin',
   'journal_editor',
-  'tourism_manager',
   'content_editor',
 ];
 
@@ -237,14 +235,7 @@ export function AdminSettingsView() {
           {(
             [
               ['showHero', 'Hero Banner'],
-              ['showAbout', 'About Museum'],
-              ['showLazgi', 'Lazgi Heritage'],
-              ['showAvesto', 'Avesto Heritage'],
-              ['showFeaturedArtifacts', 'Featured Artifacts'],
-              ['showExhibitions', 'Exhibitions'],
               ['showLatestJournal', 'Latest Journal'],
-              ['showFeaturedTours', 'Tour Packages'],
-              ['showGallery', 'Photo Gallery'],
             ] as const
           ).map(([k, label]) => (
             <label key={k} className="flex items-center gap-2 text-sm">
@@ -316,7 +307,7 @@ export function AdminSettingsView() {
           />
         </div>
         <FileUploader
-          bucket="museum-media"
+          bucket="site-media"
           accept="image/*"
           label="Upload New Hero Background"
           onUploaded={(url) => setDraft({ ...settings, hero: { ...hero, cover_image: url } })}

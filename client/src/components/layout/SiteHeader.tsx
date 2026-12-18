@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Menu, X, Landmark, ShieldCheck } from 'lucide-react';
+import { Menu, X, BookOpen, ShieldCheck } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
 import { SUPPORTED_LANGS, SupportedLang } from '@/lib/utils';
 
 export function SiteHeader() {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation(['common', 'journal']);
   const { lang } = useParams<{ lang: string }>();
   const currentLang = (SUPPORTED_LANGS.includes(lang as SupportedLang) ? lang : 'uz') as SupportedLang;
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -17,12 +17,11 @@ export function SiteHeader() {
   const p = (path: string) => `/${currentLang}${path}`;
 
   const navItems = [
-    { label: t('nav.home'), to: p(''), end: true },
-    { label: t('nav.museum'), to: p('/museum') },
-    { label: t('nav.artifacts'), to: p('/museum/artifacts') },
-    { label: t('nav.exhibitions'), to: p('/museum/exhibitions') },
-    { label: t('nav.journal'), to: p('/journal') },
-    { label: t('nav.tourism'), to: p('/tourism') },
+    { label: t('common:nav.home'), to: p(''), end: true },
+    { label: t('common:nav.journal'), to: p('/journal'), end: true },
+    { label: t('journal:nav.issues'), to: p('/journal/issues') },
+    { label: t('journal:nav.articles'), to: p('/journal/articles') },
+    { label: t('journal:nav.editorialBoard'), to: p('/journal/editorial-board') },
   ];
 
   return (
@@ -30,14 +29,14 @@ export function SiteHeader() {
       <div className="container flex h-16 items-center justify-between gap-4 sm:h-20">
         <Link to={p('')} className="flex items-center gap-3 focus:outline-none">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-goldAccent-400/50 bg-emeraldHeritage-700 text-goldAccent-400">
-            <Landmark className="h-5 w-5" />
+            <BookOpen className="h-5 w-5" />
           </div>
           <div className="leading-tight">
             <span className="block font-serif text-lg font-bold tracking-wider text-sand-50 sm:text-xl">
               LAZGI &amp; AVESTO
             </span>
             <span className="block text-[10px] font-medium uppercase tracking-[0.24em] text-goldAccent-300">
-              MUSEUM · JOURNAL · TOURISM
+              ELECTRONIC SCIENTIFIC JOURNAL
             </span>
           </div>
         </Link>
@@ -66,11 +65,11 @@ export function SiteHeader() {
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher dark />
           <Button variant="gold" size="sm" asChild>
-            <Link to={p('/tourism/booking')}>{t('actions.bookTour')}</Link>
+            <Link to={p('/journal/submit')}>{t('journal:nav.submit')}</Link>
           </Button>
           <Link
             to={isAuthenticated ? '/admin/dashboard' : '/admin/login'}
-            title={t('nav.adminPanel')}
+            title={t('common:nav.adminPanel')}
             className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-goldAccent-400/30 text-goldAccent-300 transition hover:bg-emeraldHeritage-700"
           >
             <ShieldCheck className="h-4 w-4" />
@@ -112,11 +111,16 @@ export function SiteHeader() {
             ))}
             <div className="mt-3 flex flex-col gap-2 border-t border-emeraldHeritage-700 pt-3">
               <Button variant="gold" asChild onClick={() => setMobileOpen(false)}>
-                <Link to={p('/tourism/booking')}>{t('actions.bookTour')}</Link>
+                <Link to={p('/journal/submit')}>{t('journal:nav.submit')}</Link>
               </Button>
-              <Button variant="outline" className="border-goldAccent-400/30 text-sand-100" asChild onClick={() => setMobileOpen(false)}>
+              <Button
+                variant="outline"
+                className="border-goldAccent-400/30 text-sand-100"
+                asChild
+                onClick={() => setMobileOpen(false)}
+              >
                 <Link to={isAuthenticated ? '/admin/dashboard' : '/admin/login'}>
-                  {t('nav.adminPanel')}
+                  {t('common:nav.adminPanel')}
                 </Link>
               </Button>
             </div>

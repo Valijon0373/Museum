@@ -1,5 +1,5 @@
 -- ============================================================================
--- LAZGI & AVESTO MUSEUM — 001 Initial Normalized PostgreSQL Schema
+-- LAZGI & AVESTO — 001 Initial Normalized PostgreSQL Schema
 -- Backend: Node.js + Express + PostgreSQL
 -- ============================================================================
 
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS user_roles (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
   role VARCHAR(50) NOT NULL CHECK (
-    role IN ('super_admin', 'museum_admin', 'journal_editor', 'tourism_manager', 'content_editor')
+    role IN ('super_admin', 'journal_editor', 'content_editor')
   ),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE (user_id, role)
@@ -68,106 +68,13 @@ CREATE TABLE IF NOT EXISTS activity_logs (
 );
 
 -- ============================================================================
--- 2. MUSEUM TABLES
+-- 2. MEDIA STORAGE TABLE
 -- ============================================================================
-
-CREATE TABLE IF NOT EXISTS museum_pages (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  slug VARCHAR(160) NOT NULL UNIQUE,
-  title_uz VARCHAR(300) NOT NULL,
-  title_ru VARCHAR(300) NOT NULL DEFAULT '',
-  title_en VARCHAR(300) NOT NULL DEFAULT '',
-  content_uz TEXT NOT NULL DEFAULT '',
-  content_ru TEXT NOT NULL DEFAULT '',
-  content_en TEXT NOT NULL DEFAULT '',
-  seo_title_uz VARCHAR(300),
-  seo_title_ru VARCHAR(300),
-  seo_title_en VARCHAR(300),
-  seo_description_uz TEXT,
-  seo_description_ru TEXT,
-  seo_description_en TEXT,
-  cover_image TEXT,
-  is_demo BOOLEAN NOT NULL DEFAULT FALSE,
-  status VARCHAR(30) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published', 'archived')),
-  created_by UUID REFERENCES profiles(id) ON DELETE SET NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS museum_categories (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  name_uz VARCHAR(180) NOT NULL,
-  name_ru VARCHAR(180) NOT NULL DEFAULT '',
-  name_en VARCHAR(180) NOT NULL DEFAULT '',
-  slug VARCHAR(160) NOT NULL UNIQUE,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS artifacts (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  category_id UUID REFERENCES museum_categories(id) ON DELETE SET NULL,
-  slug VARCHAR(180) NOT NULL UNIQUE,
-  title_uz VARCHAR(300) NOT NULL,
-  title_ru VARCHAR(300) NOT NULL DEFAULT '',
-  title_en VARCHAR(300) NOT NULL DEFAULT '',
-  short_description_uz TEXT NOT NULL DEFAULT '',
-  short_description_ru TEXT NOT NULL DEFAULT '',
-  short_description_en TEXT NOT NULL DEFAULT '',
-  description_uz TEXT NOT NULL DEFAULT '',
-  description_ru TEXT NOT NULL DEFAULT '',
-  description_en TEXT NOT NULL DEFAULT '',
-  historical_period VARCHAR(180) NOT NULL DEFAULT '',
-  origin VARCHAR(240) NOT NULL DEFAULT '',
-  material VARCHAR(180) NOT NULL DEFAULT '',
-  cover_image TEXT,
-  video_url TEXT,
-  is_featured BOOLEAN NOT NULL DEFAULT FALSE,
-  is_demo BOOLEAN NOT NULL DEFAULT FALSE,
-  status VARCHAR(30) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published', 'archived')),
-  created_by UUID REFERENCES profiles(id) ON DELETE SET NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS artifact_media (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  artifact_id UUID NOT NULL REFERENCES artifacts(id) ON DELETE CASCADE,
-  media_url TEXT NOT NULL,
-  media_type VARCHAR(20) NOT NULL DEFAULT 'image' CHECK (media_type IN ('image', 'video')),
-  alt_uz VARCHAR(300) DEFAULT '',
-  alt_ru VARCHAR(300) DEFAULT '',
-  alt_en VARCHAR(300) DEFAULT '',
-  sort_order INT NOT NULL DEFAULT 0,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS exhibitions (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  slug VARCHAR(180) NOT NULL UNIQUE,
-  title_uz VARCHAR(300) NOT NULL,
-  title_ru VARCHAR(300) NOT NULL DEFAULT '',
-  title_en VARCHAR(300) NOT NULL DEFAULT '',
-  description_uz TEXT NOT NULL DEFAULT '',
-  description_ru TEXT NOT NULL DEFAULT '',
-  description_en TEXT NOT NULL DEFAULT '',
-  start_date DATE,
-  end_date DATE,
-  location VARCHAR(255) NOT NULL DEFAULT '',
-  cover_image TEXT,
-  gallery_urls JSONB NOT NULL DEFAULT '[]'::jsonb,
-  exhibition_state VARCHAR(30) NOT NULL DEFAULT 'planned' CHECK (exhibition_state IN ('planned', 'ongoing', 'completed')),
-  status VARCHAR(30) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published', 'archived')),
-  is_demo BOOLEAN NOT NULL DEFAULT FALSE,
-  created_by UUID REFERENCES profiles(id) ON DELETE SET NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CHECK (end_date IS NULL OR start_date IS NULL OR end_date >= start_date)
-);
 
 CREATE TABLE IF NOT EXISTS media (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   bucket VARCHAR(80) NOT NULL CHECK (
-    bucket IN ('museum-media', 'journal-pdfs', 'journal-covers', 'article-submissions', 'tourism-media', 'user-avatars')
+    bucket IN ('site-media', 'journal-pdfs', 'journal-covers', 'article-submissions', 'user-avatars')
   ),
   file_name VARCHAR(255) NOT NULL,
   file_path TEXT NOT NULL UNIQUE,
@@ -319,107 +226,6 @@ CREATE TABLE IF NOT EXISTS editorial_reviews (
 );
 
 -- ============================================================================
--- 4. TOURISM & BOOKING TABLES
--- ============================================================================
-
-CREATE TABLE IF NOT EXISTS tour_packages (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  slug VARCHAR(180) NOT NULL UNIQUE,
-  title_uz VARCHAR(300) NOT NULL,
-  title_ru VARCHAR(300) NOT NULL DEFAULT '',
-  title_en VARCHAR(300) NOT NULL DEFAULT '',
-  short_description_uz TEXT NOT NULL DEFAULT '',
-  short_description_ru TEXT NOT NULL DEFAULT '',
-  short_description_en TEXT NOT NULL DEFAULT '',
-  description_uz TEXT NOT NULL DEFAULT '',
-  description_ru TEXT NOT NULL DEFAULT '',
-  description_en TEXT NOT NULL DEFAULT '',
-  destination VARCHAR(200) NOT NULL DEFAULT '',
-  package_type VARCHAR(80) NOT NULL DEFAULT 'cultural',
-  duration_days INT NOT NULL CHECK (duration_days > 0),
-  price NUMERIC(12, 2) NOT NULL CHECK (price >= 0),
-  currency VARCHAR(10) NOT NULL DEFAULT 'UZS' CHECK (currency IN ('UZS', 'USD', 'EUR')),
-  max_people INT NOT NULL DEFAULT 15 CHECK (max_people > 0),
-  included_services_uz JSONB NOT NULL DEFAULT '[]'::jsonb,
-  included_services_ru JSONB NOT NULL DEFAULT '[]'::jsonb,
-  included_services_en JSONB NOT NULL DEFAULT '[]'::jsonb,
-  excluded_services_uz JSONB NOT NULL DEFAULT '[]'::jsonb,
-  excluded_services_ru JSONB NOT NULL DEFAULT '[]'::jsonb,
-  excluded_services_en JSONB NOT NULL DEFAULT '[]'::jsonb,
-  requirements_uz TEXT NOT NULL DEFAULT '',
-  requirements_ru TEXT NOT NULL DEFAULT '',
-  requirements_en TEXT NOT NULL DEFAULT '',
-  cover_image TEXT,
-  gallery_urls JSONB NOT NULL DEFAULT '[]'::jsonb,
-  is_featured BOOLEAN NOT NULL DEFAULT FALSE,
-  is_demo BOOLEAN NOT NULL DEFAULT FALSE,
-  status VARCHAR(30) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published', 'archived')),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS tour_itineraries (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  package_id UUID NOT NULL REFERENCES tour_packages(id) ON DELETE CASCADE,
-  day_number INT NOT NULL CHECK (day_number > 0),
-  title_uz VARCHAR(300) NOT NULL,
-  title_ru VARCHAR(300) NOT NULL DEFAULT '',
-  title_en VARCHAR(300) NOT NULL DEFAULT '',
-  description_uz TEXT NOT NULL DEFAULT '',
-  description_ru TEXT NOT NULL DEFAULT '',
-  description_en TEXT NOT NULL DEFAULT '',
-  location VARCHAR(220) NOT NULL DEFAULT '',
-  sort_order INT NOT NULL DEFAULT 0
-);
-
-CREATE TABLE IF NOT EXISTS tour_availability (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  package_id UUID NOT NULL REFERENCES tour_packages(id) ON DELETE CASCADE,
-  available_date DATE NOT NULL,
-  capacity INT NOT NULL CHECK (capacity > 0),
-  reserved_count INT NOT NULL DEFAULT 0 CHECK (reserved_count >= 0),
-  status VARCHAR(20) NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'full', 'closed')),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  UNIQUE (package_id, available_date),
-  CHECK (reserved_count <= capacity)
-);
-
-CREATE TABLE IF NOT EXISTS tour_bookings (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  booking_code VARCHAR(40) NOT NULL UNIQUE,
-  package_id UUID NOT NULL REFERENCES tour_packages(id) ON DELETE RESTRICT,
-  customer_name VARCHAR(220) NOT NULL,
-  customer_phone VARCHAR(60) NOT NULL,
-  customer_email VARCHAR(255),
-  travel_date DATE NOT NULL,
-  people_count INT NOT NULL CHECK (people_count > 0),
-  unit_price NUMERIC(12, 2) NOT NULL CHECK (unit_price >= 0),
-  total_price NUMERIC(12, 2) NOT NULL CHECK (total_price >= 0),
-  currency VARCHAR(10) NOT NULL DEFAULT 'UZS',
-  status VARCHAR(30) NOT NULL DEFAULT 'pending' CHECK (
-    status IN ('pending', 'confirmed', 'cancelled', 'completed')
-  ),
-  customer_note TEXT DEFAULT '',
-  admin_note TEXT DEFAULT '',
-  consent_accepted BOOLEAN NOT NULL DEFAULT FALSE CHECK (consent_accepted = TRUE),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS booking_status_history (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  booking_id UUID NOT NULL REFERENCES tour_bookings(id) ON DELETE CASCADE,
-  old_status VARCHAR(30),
-  new_status VARCHAR(30) NOT NULL CHECK (
-    new_status IN ('pending', 'confirmed', 'cancelled', 'completed')
-  ),
-  changed_by UUID REFERENCES profiles(id) ON DELETE SET NULL,
-  note TEXT DEFAULT '',
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
--- ============================================================================
 -- UPDATED_AT TRIGGERS
 -- ============================================================================
 DO $$
@@ -427,9 +233,8 @@ DECLARE
   tbl TEXT;
 BEGIN
   FOREACH tbl IN ARRAY ARRAY[
-    'profiles', 'museum_pages', 'artifacts', 'exhibitions',
-    'journals', 'journal_issues', 'articles', 'article_submissions',
-    'tour_packages', 'tour_availability', 'tour_bookings'
+    'profiles',
+    'journals', 'journal_issues', 'articles', 'article_submissions'
   ]
   LOOP
     EXECUTE format('DROP TRIGGER IF EXISTS trg_%s_updated_at ON %I;', tbl, tbl);

@@ -6,18 +6,17 @@ import { env } from '../config/env.js';
 import { badRequest } from '../utils/errors.js';
 
 export type StorageBucket =
-  | 'museum-media'
+  | 'site-media'
   | 'journal-pdfs'
   | 'journal-covers'
   | 'article-submissions'
-  | 'tourism-media'
   | 'user-avatars';
 
 export const BUCKET_CONFIG: Record<
   StorageBucket,
   { isPublic: boolean; allowedMimes: string[]; maxSizeMb: number }
 > = {
-  'museum-media': {
+  'site-media': {
     isPublic: true,
     allowedMimes: ['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm'],
     maxSizeMb: env.maxImageSizeMb,
@@ -40,11 +39,6 @@ export const BUCKET_CONFIG: Record<
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     ],
     maxSizeMb: env.maxSubmissionSizeMb,
-  },
-  'tourism-media': {
-    isPublic: true,
-    allowedMimes: ['image/jpeg', 'image/png', 'image/webp'],
-    maxSizeMb: env.maxImageSizeMb,
   },
   'user-avatars': {
     isPublic: true,

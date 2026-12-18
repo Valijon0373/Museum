@@ -75,7 +75,7 @@ export function formatCurrency(amount: number | string, currency = 'UZS', lang =
 }
 
 export function resolveMediaUrl(url?: string | null): string {
-  if (!url) return '/images/hero-museum.jpg';
+  if (!url) return '/images/avesto-heritage.jpg';
   if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('/')) {
     return url;
   }

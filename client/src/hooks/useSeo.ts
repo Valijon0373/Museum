@@ -16,7 +16,7 @@ export function useSeo({ title, description, image, type = 'website', jsonLd }: 
   const location = useLocation();
 
   useEffect(() => {
-    const fullTitle = `${title} | LAZGI & AVESTO MUSEUM`;
+    const fullTitle = `${title} | LAZGI & AVESTO`;
     document.title = fullTitle;
 
     const setMeta = (attr: 'name' | 'property', key: string, content: string) => {

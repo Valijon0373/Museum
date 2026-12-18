@@ -4,16 +4,11 @@ import { useTranslation } from 'react-i18next';
 import {
   Activity,
   BookOpen,
-  CalendarCheck,
-  Compass,
   FileCheck2,
   FileText,
-  Image as ImageIcon,
-  Landmark,
   LayoutDashboard,
   LogOut,
   Menu,
-  Package,
   Settings,
   Users,
   X,
@@ -64,35 +59,6 @@ export function AdminLayout() {
       ],
     },
     {
-      title: t('nav.museum'),
-      items: [
-        {
-          to: '/admin/museum/pages',
-          label: t('nav.museumPages'),
-          icon: <FileText className="h-4 w-4" />,
-          roles: ['museum_admin', 'content_editor'],
-        },
-        {
-          to: '/admin/museum/artifacts',
-          label: t('nav.artifacts'),
-          icon: <Landmark className="h-4 w-4" />,
-          roles: ['museum_admin', 'content_editor'],
-        },
-        {
-          to: '/admin/museum/exhibitions',
-          label: t('nav.exhibitions'),
-          icon: <CalendarCheck className="h-4 w-4" />,
-          roles: ['museum_admin', 'content_editor'],
-        },
-        {
-          to: '/admin/museum/gallery',
-          label: t('nav.gallery'),
-          icon: <ImageIcon className="h-4 w-4" />,
-          roles: ['museum_admin', 'content_editor'],
-        },
-      ],
-    },
-    {
       title: t('nav.journal'),
       items: [
         {
@@ -122,23 +88,6 @@ export function AdminLayout() {
       ],
     },
     {
-      title: t('nav.tourism'),
-      items: [
-        {
-          to: '/admin/tourism/packages',
-          label: t('nav.packages'),
-          icon: <Package className="h-4 w-4" />,
-          roles: ['tourism_manager'],
-        },
-        {
-          to: '/admin/tourism/bookings',
-          label: t('nav.bookings'),
-          icon: <Compass className="h-4 w-4" />,
-          roles: ['tourism_manager'],
-        },
-      ],
-    },
-    {
       title: 'System',
       items: [
         {
@@ -151,13 +100,13 @@ export function AdminLayout() {
           to: '/admin/settings',
           label: t('nav.settings'),
           icon: <Settings className="h-4 w-4" />,
-          roles: ['super_admin', 'museum_admin'],
+          roles: ['super_admin'],
         },
         {
           to: '/admin/activity-logs',
           label: t('nav.activityLogs'),
           icon: <Activity className="h-4 w-4" />,
-          roles: ['super_admin', 'museum_admin', 'journal_editor', 'tourism_manager'],
+          roles: ['super_admin', 'journal_editor'],
         },
       ],
     },

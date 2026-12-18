@@ -45,7 +45,7 @@ adminRouter.get('/settings/public', async (_req, res, next) => {
 adminRouter.put(
   '/settings/:key',
   requireAuth,
-  requireRoles('super_admin', 'museum_admin'),
+  requireRoles('super_admin'),
   async (req, res, next) => {
     try {
       const allowedKeys = ['homepage_blocks', 'contact', 'hero'];
@@ -81,64 +81,48 @@ adminRouter.put(
 adminRouter.get(
   '/dashboard',
   requireAuth,
-  requireRoles('super_admin', 'museum_admin', 'journal_editor', 'tourism_manager', 'content_editor'),
+  requireRoles('super_admin', 'journal_editor', 'content_editor'),
   async (req, res, next) => {
     try {
       const stats = await withDbContext(
         { userId: req.user!.id, roles: req.user!.roles },
         async (client) => {
           const [
-            artifactsRes,
-            exhibitionsRes,
             issuesRes,
             articlesRes,
             submissionsRes,
-            packagesRes,
-            bookingsRes,
-            monthlyBookingsRes,
+            monthlySubmissionsRes,
             recentLogsRes,
           ] = await Promise.all([
-            client.query<{ total: string; published: string }>(
-              `SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE status = 'published') AS published FROM artifacts`
-            ),
-            client.query<{ total: string; ongoing: string }>(
-              `SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE exhibition_state = 'ongoing' AND status = 'published') AS ongoing FROM exhibitions`
-            ),
             client.query<{ total: string; published: string }>(
               `SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE status = 'published') AS published FROM journal_issues`
             ),
             client.query<{ total: string; published: string }>(
               `SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE status = 'published') AS published FROM articles`
             ),
-            client.query<{ total: string; pending: string }>(
-              `SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE status IN ('pending', 'under_review')) AS pending FROM article_submissions`
-            ),
-            client.query<{ total: string; published: string }>(
-              `SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE status = 'published') AS published FROM tour_packages`
-            ),
             client.query<{
               total: string;
               pending: string;
-              confirmed: string;
-              cancelled: string;
-              completed: string;
+              accepted: string;
+              rejected: string;
+              published: string;
             }>(
               `SELECT
                 COUNT(*) AS total,
-                COUNT(*) FILTER (WHERE status = 'pending') AS pending,
-                COUNT(*) FILTER (WHERE status = 'confirmed') AS confirmed,
-                COUNT(*) FILTER (WHERE status = 'cancelled') AS cancelled,
-                COUNT(*) FILTER (WHERE status = 'completed') AS completed
-               FROM tour_bookings`
+                COUNT(*) FILTER (WHERE status IN ('pending', 'under_review')) AS pending,
+                COUNT(*) FILTER (WHERE status = 'accepted') AS accepted,
+                COUNT(*) FILTER (WHERE status = 'rejected') AS rejected,
+                COUNT(*) FILTER (WHERE status = 'published') AS published
+               FROM article_submissions`
             ),
-            client.query<{ month: string; total: string; confirmed: string; cancelled: string }>(
+            client.query<{ month: string; total: string; published: string; rejected: string }>(
               `SELECT
-                TO_CHAR(DATE_TRUNC('month', created_at), 'YYYY-MM') AS month,
+                TO_CHAR(DATE_TRUNC('month', submitted_at), 'YYYY-MM') AS month,
                 COUNT(*) AS total,
-                COUNT(*) FILTER (WHERE status = 'confirmed') AS confirmed,
-                COUNT(*) FILTER (WHERE status = 'cancelled') AS cancelled
-               FROM tour_bookings
-               WHERE created_at >= DATE_TRUNC('month', NOW()) - INTERVAL '11 months'
+                COUNT(*) FILTER (WHERE status IN ('accepted', 'published')) AS published,
+                COUNT(*) FILTER (WHERE status = 'rejected') AS rejected
+               FROM article_submissions
+               WHERE submitted_at >= DATE_TRUNC('month', NOW()) - INTERVAL '11 months'
                GROUP BY 1
                ORDER BY 1 ASC`
             ),
@@ -154,29 +138,21 @@ adminRouter.get(
 
           return {
             counts: {
-              artifactsTotal: Number(artifactsRes.rows[0].total),
-              artifactsPublished: Number(artifactsRes.rows[0].published),
-              exhibitionsTotal: Number(exhibitionsRes.rows[0].total),
-              exhibitionsOngoing: Number(exhibitionsRes.rows[0].ongoing),
               issuesTotal: Number(issuesRes.rows[0].total),
               issuesPublished: Number(issuesRes.rows[0].published),
               articlesTotal: Number(articlesRes.rows[0].total),
               articlesPublished: Number(articlesRes.rows[0].published),
               submissionsTotal: Number(submissionsRes.rows[0].total),
               submissionsPending: Number(submissionsRes.rows[0].pending),
-              packagesTotal: Number(packagesRes.rows[0].total),
-              packagesPublished: Number(packagesRes.rows[0].published),
-              bookingsTotal: Number(bookingsRes.rows[0].total),
-              bookingsPending: Number(bookingsRes.rows[0].pending),
-              bookingsConfirmed: Number(bookingsRes.rows[0].confirmed),
-              bookingsCancelled: Number(bookingsRes.rows[0].cancelled),
-              bookingsCompleted: Number(bookingsRes.rows[0].completed),
+              submissionsAccepted: Number(submissionsRes.rows[0].accepted),
+              submissionsRejected: Number(submissionsRes.rows[0].rejected),
+              submissionsPublished: Number(submissionsRes.rows[0].published),
             },
-            monthlyBookings: monthlyBookingsRes.rows.map((r) => ({
+            monthlySubmissions: monthlySubmissionsRes.rows.map((r) => ({
               month: r.month,
               total: Number(r.total),
-              confirmed: Number(r.confirmed),
-              cancelled: Number(r.cancelled),
+              published: Number(r.published),
+              rejected: Number(r.rejected),
             })),
             recentActivity: recentLogsRes.rows,
           };
@@ -340,7 +316,7 @@ adminRouter.patch(
 adminRouter.get(
   '/activity-logs',
   requireAuth,
-  requireRoles('super_admin', 'museum_admin', 'journal_editor', 'tourism_manager'),
+  requireRoles('super_admin', 'journal_editor'),
   async (req, res, next) => {
     try {
       const limit = Math.min(200, Math.max(10, Number(req.query.limit || 50)));

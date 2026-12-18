@@ -1,8 +1,8 @@
 {
-  "name": "lazgi-avesto-museum",
+  "name": "lazgi-avesto",
   "version": "1.0.0",
   "private": true,
-  "description": "LAZGI & AVESTO MUSEUM — Trilingual Cultural Heritage, Electronic Scientific Journal & Tourism Platform (React + Node.js + PostgreSQL)",
+  "description": "LAZGI & AVESTO — Trilingual Electronic Scientific Journal Platform (React + Node.js + PostgreSQL)",
   "scripts": {
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "npm --prefix server run dev",
