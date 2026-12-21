@@ -90,7 +90,7 @@ async function seed() {
         social_facebook: '',
       },
       hero: {
-        title_uz: 'LAZGI & AVESTO MUZEYI',
+        title_uz: 'LAZGI VA AVESTO MUZEYI',
         title_ru: 'МУЗЕЙ ЛАЗГИ И АВЕСТО',
         title_en: 'LAZGI & AVESTO MUSEUM',
         subtitle_uz:
