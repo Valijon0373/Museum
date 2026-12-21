@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { Plus } from 'lucide-react';
+import { Lock, Mail, Plus, Shield, User, Users } from 'lucide-react';
 import { adminService, SiteSettingsMap } from '@/services/adminService';
 import { UserRole } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { AdminModal } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { FileUploader } from '@/components/common/FileUploader';
 import { formatLocalizedDate } from '@/lib/utils';
+import { FieldLabel, MetaGroup, modalInputClass } from '@/admin/components/FormFields';
 
 const ALL_ROLES: UserRole[] = [
   'super_admin',
@@ -17,6 +19,14 @@ const ALL_ROLES: UserRole[] = [
   'tourism_manager',
   'content_editor',
 ];
+
+const ROLE_LABELS_UZ: Record<UserRole, string> = {
+  super_admin: 'Super admin',
+  museum_admin: 'Muzey admini',
+  journal_editor: 'Jurnal muharriri',
+  tourism_manager: 'Turizm menejeri',
+  content_editor: 'Kontent muharriri',
+};
 
 // ============================================================================
 // 1. USERS & ROLES (/admin/users — Super Admin Only)
@@ -39,7 +49,7 @@ export function AdminUsersView() {
   const createMutation = useMutation({
     mutationFn: adminService.createUser,
     onSuccess: () => {
-      toast.success('User created');
+      toast.success('Muvaffaqiyatli saqlandi');
       setShowNew(false);
       setNewUser({ fullName: '', email: '', password: '', roles: ['content_editor'] });
       void qc.invalidateQueries({ queryKey: ['admin-users'] });
@@ -51,7 +61,7 @@ export function AdminUsersView() {
     mutationFn: ({ id, roles }: { id: string; roles: UserRole[] }) =>
       adminService.updateUserRole(id, roles),
     onSuccess: () => {
-      toast.success('Roles updated');
+      toast.success('Muvaffaqiyatli tahrirlandi');
       void qc.invalidateQueries({ queryKey: ['admin-users'] });
     },
     onError: (e: Error) => toast.error(e.message),
@@ -61,7 +71,7 @@ export function AdminUsersView() {
     mutationFn: ({ id, isActive }: { id: string; isActive: boolean }) =>
       adminService.updateUserStatus(id, isActive),
     onSuccess: () => {
-      toast.success('Account status updated');
+      toast.success('Muvaffaqiyatli tahrirlandi');
       void qc.invalidateQueries({ queryKey: ['admin-users'] });
     },
     onError: (e: Error) => toast.error(e.message),
@@ -71,67 +81,97 @@ export function AdminUsersView() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h2 className="font-serif text-3xl font-bold text-emeraldHeritage-800">
-          Users &amp; Role-Based Access Control
+          Foydalanuvchilar va rollar boshqaruvi
         </h2>
         <Button variant="gold" onClick={() => setShowNew((v) => !v)}>
-          <Plus className="h-4 w-4" /> New User
+          <Plus className="h-4 w-4" /> Yangi foydalanuvchi
         </Button>
       </div>
 
-      {showNew && (
-        <Card className="space-y-4 p-6">
-          <div className="grid gap-4 md:grid-cols-3">
+      <AdminModal
+        open={showNew}
+        onOpenChange={setShowNew}
+        icon={<Users className="h-5 w-5" />}
+        title="Yangi foydalanuvchi qo‘shish"
+        className="max-w-2xl"
+        onSave={() => createMutation.mutate(newUser)}
+        isSaving={createMutation.isPending}
+        saveDisabled={newUser.roles.length === 0}
+      >
+        <div className="space-y-5">
+          <div>
+            <FieldLabel icon={<User className="h-3.5 w-3.5" />} required>
+              F.I.Sh.
+            </FieldLabel>
             <Input
-              placeholder="Full Name"
+              className={modalInputClass}
+              placeholder="Foydalanuvchining to‘liq ismi"
               value={newUser.fullName}
               onChange={(e) => setNewUser({ ...newUser, fullName: e.target.value })}
             />
-            <Input
-              type="email"
-              placeholder="Email"
-              value={newUser.email}
-              onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-            />
-            <Input
-              type="password"
-              placeholder="Password (min 8 chars)"
-              value={newUser.password}
-              onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
-            />
           </div>
-          <div className="flex flex-wrap gap-4 text-sm">
-            {ALL_ROLES.map((role) => (
-              <label key={role} className="flex items-center gap-1.5">
-                <input
-                  type="checkbox"
-                  checked={newUser.roles.includes(role)}
-                  onChange={(e) => {
-                    const next = e.target.checked
-                      ? [...newUser.roles, role]
-                      : newUser.roles.filter((r) => r !== role);
-                    setNewUser({ ...newUser, roles: next });
-                  }}
-                />
-                <span>{role}</span>
-              </label>
-            ))}
+          <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <FieldLabel icon={<Mail className="h-3.5 w-3.5" />} required>
+                Elektron pochta
+              </FieldLabel>
+              <Input
+                type="email"
+                className={modalInputClass}
+                placeholder="email@example.com"
+                value={newUser.email}
+                onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
+              />
+            </div>
+            <div>
+              <FieldLabel icon={<Lock className="h-3.5 w-3.5" />} required>
+                Parol
+              </FieldLabel>
+              <Input
+                type="password"
+                className={modalInputClass}
+                placeholder="Kamida 8 ta belgi"
+                value={newUser.password}
+                onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
+              />
+            </div>
           </div>
-          <Button
-            onClick={() => createMutation.mutate(newUser)}
-            disabled={createMutation.isPending || newUser.roles.length === 0}
-          >
-            Create Account
-          </Button>
-        </Card>
-      )}
+          <MetaGroup>
+            <FieldLabel icon={<Shield className="h-3.5 w-3.5" />} required>
+              Biriktiriladigan rollar
+            </FieldLabel>
+            <div className="mt-2 flex flex-wrap gap-3 text-sm">
+              {ALL_ROLES.map((role) => (
+                <label
+                  key={role}
+                  className="flex cursor-pointer items-center gap-2 rounded-xl border border-sand-200 bg-white px-3 py-2 text-xs font-medium text-ink transition hover:border-emeraldHeritage-300"
+                >
+                  <input
+                    type="checkbox"
+                    checked={newUser.roles.includes(role)}
+                    onChange={(e) => {
+                      const next = e.target.checked
+                        ? [...newUser.roles, role]
+                        : newUser.roles.filter((r) => r !== role);
+                      setNewUser({ ...newUser, roles: next });
+                    }}
+                    className="h-4 w-4 rounded border-sand-300 accent-emeraldHeritage-700"
+                  />
+                  <span>{ROLE_LABELS_UZ[role]}</span>
+                </label>
+              ))}
+            </div>
+          </MetaGroup>
+        </div>
+      </AdminModal>
 
       <Card className="overflow-x-auto p-4">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-sand-200 text-xs uppercase text-ink-subtle">
             <tr>
-              <th className="py-2.5 pr-4">User</th>
-              <th className="py-2.5 pr-4">Assigned Roles</th>
-              <th className="py-2.5 text-right">Status</th>
+              <th className="py-2.5 pr-4">Foydalanuvchi</th>
+              <th className="py-2.5 pr-4">Biriktirilgan rollar</th>
+              <th className="py-2.5 text-right">Holat</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-sand-100">
@@ -154,7 +194,7 @@ export function AdminUsersView() {
                               ? u.roles.filter((r) => r !== role)
                               : [...u.roles, role];
                             if (!next.length) {
-                              toast.error('User must have at least one role');
+                              toast.error('Foydalanuvchida kamida bitta rol bo‘lishi kerak');
                               return;
                             }
                             updateRolesMutation.mutate({ id: u.id, roles: next });
@@ -165,7 +205,7 @@ export function AdminUsersView() {
                               : 'border-sand-300 bg-sand-50 text-ink-muted'
                           }`}
                         >
-                          {role}
+                          {ROLE_LABELS_UZ[role]}
                         </button>
                       );
                     })}
@@ -179,7 +219,7 @@ export function AdminUsersView() {
                       toggleStatusMutation.mutate({ id: u.id, isActive: !u.is_active })
                     }
                   >
-                    {u.is_active ? 'Active' : 'Inactive'}
+                    {u.is_active ? 'Faol' : 'Nofaol'}
                   </Button>
                 </td>
               </tr>
@@ -213,7 +253,7 @@ export function AdminSettingsView() {
       value: Record<string, unknown>;
     }) => adminService.updateSettings(key, value),
     onSuccess: () => {
-      toast.success('Settings saved');
+      toast.success('Muvaffaqiyatli saqlandi');
       setDraft(null);
       void qc.invalidateQueries({ queryKey: ['public-settings'] });
     },
@@ -226,25 +266,25 @@ export function AdminSettingsView() {
 
   return (
     <div className="space-y-6">
-      <h2 className="font-serif text-3xl font-bold text-emeraldHeritage-800">Site Settings</h2>
+      <h2 className="font-serif text-3xl font-bold text-emeraldHeritage-800">Sayt sozlamalari</h2>
 
       {/* Homepage Block Toggles */}
       <Card className="space-y-4 p-6">
         <h3 className="font-serif text-xl font-bold text-emeraldHeritage-800">
-          Homepage Sections Visibility
+          Bosh sahifa bo‘limlari ko‘rinishi
         </h3>
         <div className="grid gap-3 sm:grid-cols-3">
           {(
             [
-              ['showHero', 'Hero Banner'],
-              ['showAbout', 'About Museum'],
-              ['showLazgi', 'Lazgi Heritage'],
-              ['showAvesto', 'Avesto Heritage'],
-              ['showFeaturedArtifacts', 'Featured Artifacts'],
-              ['showExhibitions', 'Exhibitions'],
-              ['showLatestJournal', 'Latest Journal'],
-              ['showFeaturedTours', 'Tour Packages'],
-              ['showGallery', 'Photo Gallery'],
+              ['showHero', 'Asosiy banner'],
+              ['showAbout', 'Muzey haqida'],
+              ['showLazgi', 'Lazgi merosi'],
+              ['showAvesto', 'Avesto merosi'],
+              ['showFeaturedArtifacts', 'Tanlangan eksponatlar'],
+              ['showExhibitions', 'Ko‘rgazmalar'],
+              ['showLatestJournal', 'So‘nggi jurnal'],
+              ['showFeaturedTours', 'Turistik paketlar'],
+              ['showGallery', 'Foto galereya'],
             ] as const
           ).map(([k, label]) => (
             <label key={k} className="flex items-center gap-2 text-sm">
@@ -270,45 +310,45 @@ export function AdminSettingsView() {
             })
           }
         >
-          Save Homepage Layout
+          Bosh sahifa tuzilmasini saqlash
         </Button>
       </Card>
 
       {/* Hero Settings */}
       <Card className="space-y-4 p-6">
-        <h3 className="font-serif text-xl font-bold text-emeraldHeritage-800">Hero Content</h3>
+        <h3 className="font-serif text-xl font-bold text-emeraldHeritage-800">Asosiy banner matni</h3>
         <div className="grid gap-4 md:grid-cols-3">
           <Input
-            placeholder="Hero Title (UZ)"
+            placeholder="Banner sarlavhasi (UZ)"
             value={hero.title_uz || ''}
             onChange={(e) => setDraft({ ...settings, hero: { ...hero, title_uz: e.target.value } })}
           />
           <Input
-            placeholder="Hero Title (RU)"
+            placeholder="Banner sarlavhasi (RU)"
             value={hero.title_ru || ''}
             onChange={(e) => setDraft({ ...settings, hero: { ...hero, title_ru: e.target.value } })}
           />
           <Input
-            placeholder="Hero Title (EN)"
+            placeholder="Banner sarlavhasi (EN)"
             value={hero.title_en || ''}
             onChange={(e) => setDraft({ ...settings, hero: { ...hero, title_en: e.target.value } })}
           />
           <Input
-            placeholder="Subtitle (UZ)"
+            placeholder="Taglavha (UZ)"
             value={hero.subtitle_uz || ''}
             onChange={(e) =>
               setDraft({ ...settings, hero: { ...hero, subtitle_uz: e.target.value } })
             }
           />
           <Input
-            placeholder="Subtitle (RU)"
+            placeholder="Taglavha (RU)"
             value={hero.subtitle_ru || ''}
             onChange={(e) =>
               setDraft({ ...settings, hero: { ...hero, subtitle_ru: e.target.value } })
             }
           />
           <Input
-            placeholder="Subtitle (EN)"
+            placeholder="Taglavha (EN)"
             value={hero.subtitle_en || ''}
             onChange={(e) =>
               setDraft({ ...settings, hero: { ...hero, subtitle_en: e.target.value } })
@@ -318,7 +358,7 @@ export function AdminSettingsView() {
         <FileUploader
           bucket="museum-media"
           accept="image/*"
-          label="Upload New Hero Background"
+          label="Yangi banner fon rasmini yuklash"
           onUploaded={(url) => setDraft({ ...settings, hero: { ...hero, cover_image: url } })}
         />
         <Button
@@ -329,39 +369,39 @@ export function AdminSettingsView() {
             })
           }
         >
-          Save Hero Settings
+          Banner sozlamalarini saqlash
         </Button>
       </Card>
 
       {/* Official Contact Settings */}
       <Card className="space-y-4 p-6">
         <h3 className="font-serif text-xl font-bold text-emeraldHeritage-800">
-          Contact &amp; Working Hours
+          Aloqa va ish vaqti
         </h3>
         <div className="grid gap-4 md:grid-cols-2">
           <Input
-            placeholder="Phone"
+            placeholder="Telefon"
             value={contact.phone || ''}
             onChange={(e) =>
               setDraft({ ...settings, contact: { ...contact, phone: e.target.value } })
             }
           />
           <Input
-            placeholder="Official Email"
+            placeholder="Rasmiy elektron pochta"
             value={contact.email || ''}
             onChange={(e) =>
               setDraft({ ...settings, contact: { ...contact, email: e.target.value } })
             }
           />
           <Input
-            placeholder="Address (UZ)"
+            placeholder="Manzil (UZ)"
             value={contact.address_uz || ''}
             onChange={(e) =>
               setDraft({ ...settings, contact: { ...contact, address_uz: e.target.value } })
             }
           />
           <Input
-            placeholder="Working Hours (UZ)"
+            placeholder="Ish vaqti (UZ)"
             value={contact.working_hours_uz || ''}
             onChange={(e) =>
               setDraft({ ...settings, contact: { ...contact, working_hours_uz: e.target.value } })
@@ -376,7 +416,7 @@ export function AdminSettingsView() {
             })
           }
         >
-          Save Contact Info
+          Aloqa ma’lumotlarini saqlash
         </Button>
       </Card>
     </div>
@@ -394,15 +434,15 @@ export function AdminActivityLogsView() {
 
   return (
     <div className="space-y-6">
-      <h2 className="font-serif text-3xl font-bold text-emeraldHeritage-800">Activity Audit Logs</h2>
+      <h2 className="font-serif text-3xl font-bold text-emeraldHeritage-800">Faoliyat audit jurnali</h2>
       <Card className="overflow-x-auto p-4">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-sand-200 text-xs uppercase text-ink-subtle">
             <tr>
-              <th className="py-2.5 pr-4">Timestamp</th>
-              <th className="py-2.5 pr-4">Action</th>
-              <th className="py-2.5 pr-4">Entity</th>
-              <th className="py-2.5 pr-4">Actor</th>
+              <th className="py-2.5 pr-4">Vaqt</th>
+              <th className="py-2.5 pr-4">Amal</th>
+              <th className="py-2.5 pr-4">Obyekt</th>
+              <th className="py-2.5 pr-4">Bajaruvchi</th>
               <th className="py-2.5">IP</th>
             </tr>
           </thead>
@@ -410,7 +450,7 @@ export function AdminActivityLogsView() {
             {data?.items.map((log) => (
               <tr key={log.id}>
                 <td className="py-2.5 pr-4 text-xs text-ink-subtle">
-                  {formatLocalizedDate(log.created_at, 'en')}
+                  {formatLocalizedDate(log.created_at, 'uz')}
                 </td>
                 <td className="py-2.5 pr-4 font-mono text-xs font-semibold text-emeraldHeritage-800">
                   {log.action}
@@ -419,7 +459,7 @@ export function AdminActivityLogsView() {
                   {log.entity_type} {log.entity_id ? `(${log.entity_id.slice(0, 8)})` : ''}
                 </td>
                 <td className="py-2.5 pr-4 text-ink-muted">
-                  {log.actor_name || log.actor_email || 'System'}
+                  {log.actor_name || log.actor_email || 'Tizim'}
                 </td>
                 <td className="py-2.5 font-mono text-xs text-ink-subtle">
                   {log.ip_address || '—'}

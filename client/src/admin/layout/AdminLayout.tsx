@@ -19,8 +19,15 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth, UserRole } from '@/hooks/useAuth';
-import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { Button } from '@/components/ui/button';
+
+const ROLE_LABELS_UZ: Record<UserRole, string> = {
+  super_admin: 'Super admin',
+  museum_admin: 'Muzey admini',
+  journal_editor: 'Jurnal muharriri',
+  tourism_manager: 'Turizm menejeri',
+  content_editor: 'Kontent muharriri',
+};
 
 export function RoleGuard({
   allowedRoles,
@@ -35,7 +42,7 @@ export function RoleGuard({
   if (isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-sand-50 text-sm text-ink-muted">
-        Loading...
+        Yuklanmoqda...
       </div>
     );
   }
@@ -49,7 +56,8 @@ export function RoleGuard({
 }
 
 export function AdminLayout() {
-  const { t } = useTranslation('admin');
+  const { i18n } = useTranslation('admin');
+  const t = i18n.getFixedT('uz', 'admin');
   const { user, logout, hasRole } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -58,7 +66,7 @@ export function AdminLayout() {
     items: Array<{ to: string; label: string; icon: React.ReactNode; roles?: UserRole[] }>;
   }> = [
     {
-      title: 'Overview',
+      title: t('nav.overview'),
       items: [
         { to: '/admin/dashboard', label: t('nav.dashboard'), icon: <LayoutDashboard className="h-4 w-4" /> },
       ],
@@ -139,7 +147,7 @@ export function AdminLayout() {
       ],
     },
     {
-      title: 'System',
+      title: t('nav.system'),
       items: [
         {
           to: '/admin/users',
@@ -173,7 +181,7 @@ export function AdminLayout() {
           type="button"
           className="lg:hidden"
           onClick={() => setSidebarOpen(false)}
-          aria-label="Close sidebar"
+          aria-label="Yon panelni yopish"
         >
           <X className="h-5 w-5" />
         </button>
@@ -215,7 +223,9 @@ export function AdminLayout() {
 
       <div className="border-t border-emeraldHeritage-700 p-4">
         <p className="truncate text-xs font-semibold text-sand-50">{user?.fullName}</p>
-        <p className="truncate text-[11px] text-sand-300/80">{user?.roles.join(', ')}</p>
+        <p className="truncate text-[11px] text-sand-300/80">
+          {user?.roles.map((r) => ROLE_LABELS_UZ[r] || r).join(', ')}
+        </p>
         <Button
           variant="outline"
           size="sm"
@@ -251,7 +261,7 @@ export function AdminLayout() {
                 type="button"
                 onClick={() => setSidebarOpen(true)}
                 className="rounded-md border border-sand-300 p-2 lg:hidden"
-                aria-label="Open sidebar"
+                aria-label="Yon panelni ochish"
               >
                 <Menu className="h-4 w-4" />
               </button>
@@ -260,9 +270,8 @@ export function AdminLayout() {
               </h1>
             </div>
             <div className="flex items-center gap-3">
-              <LanguageSwitcher />
               <Button variant="outline" size="sm" asChild>
-                <Link to="/uz">Public Site ↗</Link>
+                <Link to="/uz">Asosiy sayt ↗</Link>
               </Button>
             </div>
           </header>

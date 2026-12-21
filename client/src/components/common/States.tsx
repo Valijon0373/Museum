@@ -66,7 +66,26 @@ export function Breadcrumbs({
   );
 }
 
-export function StatusBadge({ status }: { status: string }) {
+const STATUS_LABELS_UZ: Record<string, string> = {
+  published: 'Nashr etilgan',
+  confirmed: 'Tasdiqlangan',
+  accepted: 'Qabul qilingan',
+  ongoing: 'Davom etmoqda',
+  open: 'Ochiq',
+  completed: 'Yakunlangan',
+  pending: 'Kutilmoqda',
+  under_review: 'Ko‘rib chiqilmoqda',
+  revision_requested: 'Tuzatish so‘ralgan',
+  planned: 'Rejalashtirilgan',
+  draft: 'Qoralama',
+  archived: 'Arxivlangan',
+  cancelled: 'Bekor qilingan',
+  rejected: 'Rad etilgan',
+  closed: 'Yopiq',
+  full: 'To‘lgan',
+};
+
+export function StatusBadge({ status, lang }: { status: string; lang?: string }) {
   const styles: Record<string, string> = {
     published: 'bg-emerald-100 text-emerald-800 border-emerald-200',
     confirmed: 'bg-emerald-100 text-emerald-800 border-emerald-200',
@@ -85,14 +104,16 @@ export function StatusBadge({ status }: { status: string }) {
     closed: 'bg-red-100 text-red-800 border-red-200',
     full: 'bg-orange-100 text-orange-800 border-orange-200',
   };
+  const label = lang === 'uz' ? STATUS_LABELS_UZ[status] || status.replace(/_/g, ' ') : status.replace(/_/g, ' ');
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize',
+        'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium',
+        lang === 'uz' ? '' : 'capitalize',
         styles[status] || 'bg-sand-100 text-ink border-sand-300'
       )}
     >
-      {status.replace(/_/g, ' ')}
+      {label}
     </span>
   );
 }

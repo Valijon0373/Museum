@@ -53,7 +53,8 @@ function StatCard({
 }
 
 export function AdminDashboardPage() {
-  const { t, i18n } = useTranslation('admin');
+  const { i18n } = useTranslation('admin');
+  const t = i18n.getFixedT('uz', 'admin');
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['admin-dashboard'],
@@ -71,31 +72,31 @@ export function AdminDashboardPage() {
         <StatCard
           label={t('stats.artifacts')}
           value={c.artifactsTotal}
-          sub={`${c.artifactsPublished} published`}
+          sub={`${c.artifactsPublished} ta nashr etilgan`}
           icon={<Landmark className="h-5 w-5" />}
         />
         <StatCard
           label={t('stats.exhibitions')}
           value={c.exhibitionsTotal}
-          sub={`${c.exhibitionsOngoing} ongoing`}
+          sub={`${c.exhibitionsOngoing} ta davom etmoqda`}
           icon={<CalendarCheck className="h-5 w-5" />}
         />
         <StatCard
           label={t('stats.issues')}
           value={c.issuesTotal}
-          sub={`${c.articlesTotal} ${t('stats.articles').toLowerCase()}`}
+          sub={`${c.articlesTotal} ta ${t('stats.articles').toLowerCase()}`}
           icon={<BookOpen className="h-5 w-5" />}
         />
         <StatCard
           label={t('stats.pendingSubmissions')}
           value={c.submissionsPending}
-          sub={`${c.submissionsTotal} total`}
+          sub={`Jami: ${c.submissionsTotal} ta`}
           icon={<FileCheck2 className="h-5 w-5" />}
         />
         <StatCard
           label={t('stats.tourPackages')}
           value={c.packagesTotal}
-          sub={`${c.packagesPublished} published`}
+          sub={`${c.packagesPublished} ta nashr etilgan`}
           icon={<Compass className="h-5 w-5" />}
         />
         <StatCard
@@ -122,7 +123,7 @@ export function AdminDashboardPage() {
         </h2>
         {data.monthlyBookings.length === 0 ? (
           <p className="py-12 text-center text-sm text-ink-muted">
-            No booking records in PostgreSQL yet. New bookings will appear here automatically.
+            Hozircha bron ma’lumotlari mavjud emas. Yangi bronlar bu yerda avtomatik ko‘rinadi.
           </p>
         ) : (
           <div className="h-72 w-full">
@@ -133,9 +134,9 @@ export function AdminDashboardPage() {
                 <YAxis allowDecimals={false} fontSize={12} />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="total" name="Total" fill="#14453d" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="confirmed" name="Confirmed" fill="#c69c4a" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="cancelled" name="Cancelled" fill="#b91c1c" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="total" name="Jami" fill="#14453d" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="confirmed" name="Tasdiqlangan" fill="#c69c4a" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="cancelled" name="Bekor qilingan" fill="#b91c1c" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -151,10 +152,10 @@ export function AdminDashboardPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-sand-200 text-xs uppercase text-ink-subtle">
               <tr>
-                <th className="py-2.5 pr-4">Action</th>
-                <th className="py-2.5 pr-4">Entity</th>
-                <th className="py-2.5 pr-4">Actor</th>
-                <th className="py-2.5">Date</th>
+                <th className="py-2.5 pr-4">Amal</th>
+                <th className="py-2.5 pr-4">Obyekt</th>
+                <th className="py-2.5 pr-4">Bajaruvchi</th>
+                <th className="py-2.5">Sana</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-sand-100">
@@ -165,17 +166,17 @@ export function AdminDashboardPage() {
                   </td>
                   <td className="py-2.5 pr-4 text-ink-muted">{log.entity_type}</td>
                   <td className="py-2.5 pr-4 text-ink-muted">
-                    {log.actor_name || log.actor_email || 'System'}
+                    {log.actor_name || log.actor_email || 'Tizim'}
                   </td>
                   <td className="py-2.5 text-xs text-ink-subtle">
-                    {formatLocalizedDate(log.created_at, i18n.language)}
+                    {formatLocalizedDate(log.created_at, 'uz')}
                   </td>
                 </tr>
               ))}
               {!data.recentActivity.length && (
                 <tr>
                   <td colSpan={4} className="py-6 text-center text-ink-muted">
-                    No activity logged yet.
+                    Hozircha faoliyat qayd etilmagan.
                   </td>
                 </tr>
               )}

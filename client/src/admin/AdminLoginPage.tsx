@@ -12,14 +12,15 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
 const loginSchema = z.object({
-  email: z.string().email('Valid email is required'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
+  email: z.string().email('To‘g‘ri elektron pochta manzilini kiriting'),
+  password: z.string().min(6, 'Parol kamida 6 ta belgidan iborat bo‘lishi kerak'),
 });
 
 type LoginForm = z.infer<typeof loginSchema>;
 
 export function AdminLoginPage() {
-  const { t } = useTranslation('admin');
+  const { i18n } = useTranslation('admin');
+  const t = i18n.getFixedT('uz', 'admin');
   const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -41,10 +42,10 @@ export function AdminLoginPage() {
   const onSubmit = async (values: LoginForm) => {
     try {
       await login(values.email, values.password);
-      toast.success('Signed in');
+      toast.success('Tizimga muvaffaqiyatli kirdingiz');
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Login failed');
+      toast.error(err instanceof Error ? err.message : 'Kirishda xatolik yuz berdi');
     }
   };
 
@@ -82,7 +83,7 @@ export function AdminLoginPage() {
 
         <div className="mt-6 text-center text-xs text-ink-subtle">
           <Link to="/uz" className="hover:text-emeraldHeritage-700 hover:underline">
-            ← Public Website
+            ← Asosiy saytga qaytish
           </Link>
         </div>
       </Card>
