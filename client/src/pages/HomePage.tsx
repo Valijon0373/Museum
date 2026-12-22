@@ -6,6 +6,7 @@ import { ArrowRight, BookOpen, Compass, Landmark, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button';
 import { SectionHeading, LoadingSkeleton } from '@/components/common/States';
 import { ContactSection } from '@/components/common/ContactSection';
+import { GalleryCarousel } from '@/components/common/GalleryCarousel';
 import {
   ArtifactCard,
   ArticleCard,
@@ -376,21 +377,14 @@ export function HomePage() {
 
       {/* 9. GALLERY PREVIEW */}
       {blocks.showGallery !== false && (
-        <section className="container py-16">
-          <SectionHeading
-            eyebrow={t('museum:sectionTitle')}
-            title={t('museum:galleryTitle')}
-            action={
-              <Button variant="outline" asChild>
-                <Link to={p('/museum/gallery')}>
-                  {t('common:actions.viewAll')} <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-            }
-          />
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            {(galleryData?.items.length
-              ? galleryData.items.slice(0, 4).map((g) => ({
+        <GalleryCarousel
+          eyebrow={t('museum:sectionTitle')}
+          title={t('museum:galleryTitle')}
+          viewAllLabel={t('common:actions.viewAll')}
+          galleryPath={p('/museum/gallery')}
+          items={
+            galleryData?.items.length
+              ? galleryData.items.slice(0, 8).map((g) => ({
                   id: g.id,
                   src: resolveMediaUrl(g.url),
                   alt: g.alt_text || g.file_name,
@@ -401,22 +395,8 @@ export function HomePage() {
                   { id: '3', src: '/images/avesto-heritage.jpg', alt: 'Avesto Heritage' },
                   { id: '4', src: '/images/khorezm-tourism.jpg', alt: 'Khorezm Architecture' },
                 ]
-            ).map((img) => (
-              <Link
-                key={img.id}
-                to={p('/museum/gallery')}
-                className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-sand-300"
-              >
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </Link>
-            ))}
-          </div>
-        </section>
+          }
+        />
       )}
 
       {/* 10. CONTACT & INQUIRY SECTION */}
