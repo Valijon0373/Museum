@@ -28,7 +28,7 @@ export function MuseumStaticPage({
   showRelatedArtifacts = false,
   showRelatedArticles = false,
 }: {
-  slug: 'about-museum' | 'lazgi' | 'avesto';
+  slug: 'about-museum' | 'management' | 'lazgi' | 'avesto';
   fallbackTitleKey: string;
   showRelatedArtifacts?: boolean;
   showRelatedArticles?: boolean;
@@ -79,6 +79,7 @@ export function MuseumStaticPage({
       <div className="mb-8 flex flex-wrap gap-2">
         {[
           { to: `/${lang}/museum`, label: t('museum:aboutTitle') },
+          { to: `/${lang}/museum/management`, label: t('museum:managementTitle') },
           { to: `/${lang}/museum/lazgi`, label: t('museum:lazgiTitle') },
           { to: `/${lang}/museum/avesto`, label: t('museum:avestoTitle') },
           { to: `/${lang}/museum/artifacts`, label: t('museum:artifactsTitle') },

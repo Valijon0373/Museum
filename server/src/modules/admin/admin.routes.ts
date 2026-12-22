@@ -3,10 +3,12 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { query, withDbContext } from '../../db/pool.js';
 import { requireAuth, requireRoles } from '../../middleware/auth.js';
+import { publicSubmitLimiter } from '../../middleware/rateLimit.js';
 import { validateBody } from '../../middleware/validate.js';
 import { ALL_ROLES, UserRole } from '../../types/auth.js';
 import { logActivity } from '../../utils/audit.js';
 import { badRequest, notFound } from '../../utils/errors.js';
+import { dispatchNotification } from '../../utils/notifications.js';
 
 export const adminRouter = Router();
 
@@ -26,11 +28,44 @@ const updateStatusSchema = z.object({
   isActive: z.boolean(),
 });
 
+const contactInquirySchema = z.object({
+  fullName: z.string().trim().max(200).optional().default(''),
+  phone: z.string().trim().max(50).optional().default(''),
+  message: z.string().trim().min(5).max(2000),
+});
+
+// Public contact inquiry submission (rate-limited, logged to activity_logs + optional Telegram alert)
+adminRouter.post(
+  '/contact-inquiries',
+  publicSubmitLimiter,
+  validateBody(contactInquirySchema),
+  async (req, res, next) => {
+    try {
+      const { fullName, phone, message } = req.body as z.infer<typeof contactInquirySchema>;
+      await logActivity({
+        userId: null,
+        action: 'PUBLIC_CONTACT_INQUIRY',
+        entityType: 'contact_inquiry',
+        details: { fullName, phone, message },
+        ipAddress: req.ip,
+      });
+      await dispatchNotification({
+        type: 'inquiry_created_admin',
+        subject: 'Yangi murojaat (Lazgi & Avesto Museum)',
+        message: `F.I.O: ${fullName || '-'}\nTelefon: ${phone || '-'}\n\n${message}`,
+      });
+      res.status(201).json({ received: true });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 // Public site settings (hero, homepage block toggles, contact details)
 adminRouter.get('/settings/public', async (_req, res, next) => {
   try {
     const result = await query<{ key: string; value: unknown }>(
-      `SELECT key, value FROM site_settings WHERE key IN ('homepage_blocks', 'contact', 'hero')`
+      `SELECT key, value FROM site_settings WHERE key IN ('homepage_blocks', 'contact', 'hero', 'management')`
     );
     const settings: Record<string, unknown> = {};
     for (const row of result.rows) {
@@ -48,7 +83,7 @@ adminRouter.put(
   requireRoles('super_admin', 'museum_admin'),
   async (req, res, next) => {
     try {
-      const allowedKeys = ['homepage_blocks', 'contact', 'hero'];
+      const allowedKeys = ['homepage_blocks', 'contact', 'hero', 'management'];
       if (!allowedKeys.includes(req.params.key)) {
         return next(badRequest('Invalid settings key'));
       }

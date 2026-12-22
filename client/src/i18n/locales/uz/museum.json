@@ -1,6 +1,7 @@
 {
   "sectionTitle": "Muzey va madaniy meros",
   "aboutTitle": "Muzey haqida",
+  "managementTitle": "Boshqaruv",
   "lazgiTitle": "Lazgi merosi",
   "avestoTitle": "Avesto merosi",
   "artifactsTitle": "Eksponatlar katalogi",
@@ -25,5 +26,19 @@
     "category": "Kategoriya",
     "relatedArtifacts": "Tegishli eksponatlar",
     "gallery": "Qo‘shimcha suratlar"
+  },
+  "management": {
+    "subtitle": "Muzey direktori va xodimlar tarkibi, ish kunlari, ish soatlari hamda aloqa ma’lumotlari.",
+    "directorSection": "Direktor",
+    "staffSection": "Xodimlar",
+    "directorPositionDefault": "Muzey direktori",
+    "staffPositionDefault": "Muzey xodimi",
+    "workingDays": "Ish kunlari",
+    "workingHours": "Ish vaqti",
+    "phone": "Telefon raqam",
+    "email": "Email",
+    "notSetNotice": "Ma’lumotlar Admin panel → Sayt sozlamalari → Boshqaruv bo‘limidan kiritiladi.",
+    "sampleScheduleDays": "Dushanba – Shanba",
+    "sampleScheduleHours": "09:00 – 18:00"
   }
 }

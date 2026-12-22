@@ -10,12 +10,35 @@ import { authLimiter } from '../../middleware/rateLimit.js';
 import { validateBody } from '../../middleware/validate.js';
 import { UserRole } from '../../types/auth.js';
 import { logActivity } from '../../utils/audit.js';
-import { unauthorized } from '../../utils/errors.js';
+import { conflict, unauthorized } from '../../utils/errors.js';
 
 export const authRouter = Router();
 
-const loginSchema = z.object({
-  email: z.string().email(),
+function normalizePhone(raw: string): string {
+  return raw.replace(/[^\d+]/g, '');
+}
+
+const loginSchema = z
+  .object({
+    email: z.string().trim().min(3).max(255).optional(),
+    phone: z.string().trim().min(3).max(50).optional(),
+    identifier: z.string().trim().min(3).max(255).optional(),
+    password: z.string().min(6).max(128),
+  })
+  .refine((d) => Boolean(d.email || d.phone || d.identifier), {
+    message: 'Email or phone number is required',
+  });
+
+const registerSchema = z.object({
+  firstName: z.string().trim().min(2).max(100),
+  lastName: z.string().trim().min(2).max(100),
+  phone: z
+    .string()
+    .trim()
+    .min(7)
+    .max(30)
+    .refine((v) => v.replace(/\D/g, '').length >= 9, 'Valid phone number is required'),
+  email: z.string().trim().email().optional().or(z.literal('')),
   password: z.string().min(6).max(128),
 });
 
@@ -34,8 +57,10 @@ function hashToken(token: string) {
 
 authRouter.post('/login', authLimiter, validateBody(loginSchema), async (req, res, next) => {
   try {
-    const { email, password } = req.body as z.infer<typeof loginSchema>;
-    const normalizedEmail = email.trim().toLowerCase();
+    const body = req.body as z.infer<typeof loginSchema>;
+    const rawIdentifier = (body.identifier || body.email || body.phone || '').trim();
+    const password = body.password;
+    const isEmail = rawIdentifier.includes('@');
 
     const userRes = await query<{
       id: string;
@@ -46,18 +71,22 @@ authRouter.post('/login', authLimiter, validateBody(loginSchema), async (req, re
       avatar_url: string | null;
       is_active: boolean;
     }>(
-      'SELECT id, full_name, email, password_hash, phone, avatar_url, is_active FROM profiles WHERE LOWER(email) = $1',
-      [normalizedEmail]
+      isEmail
+        ? 'SELECT id, full_name, email, password_hash, phone, avatar_url, is_active FROM profiles WHERE LOWER(email) = $1'
+        : `SELECT id, full_name, email, password_hash, phone, avatar_url, is_active
+           FROM profiles
+           WHERE regexp_replace(COALESCE(phone, ''), '[^0-9+]', '', 'g') = $1`,
+      [isEmail ? rawIdentifier.toLowerCase() : normalizePhone(rawIdentifier)]
     );
 
     const user = userRes.rows[0];
     if (!user || !user.is_active) {
-      return next(unauthorized('Invalid email or password'));
+      return next(unauthorized('Invalid email/phone or password'));
     }
 
     const valid = await bcrypt.compare(password, user.password_hash);
     if (!valid) {
-      return next(unauthorized('Invalid email or password'));
+      return next(unauthorized('Invalid email/phone or password'));
     }
 
     const rolesRes = await query<{ role: UserRole }>(
@@ -91,6 +120,84 @@ authRouter.post('/login', authLimiter, validateBody(loginSchema), async (req, re
     });
 
     res.json({
+      accessToken,
+      refreshToken,
+      user: {
+        id: user.id,
+        fullName: user.full_name,
+        email: user.email,
+        phone: user.phone,
+        avatarUrl: user.avatar_url,
+        roles,
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+authRouter.post('/register', authLimiter, validateBody(registerSchema), async (req, res, next) => {
+  try {
+    const { firstName, lastName, phone, email, password } = req.body as z.infer<
+      typeof registerSchema
+    >;
+    const normalizedPhone = normalizePhone(phone);
+    const phoneDigits = normalizedPhone.replace(/\D/g, '');
+    const resolvedEmail = email
+      ? email.trim().toLowerCase()
+      : `${phoneDigits}@users.lazgi-avesto.local`;
+    const fullName = `${firstName} ${lastName}`.trim();
+
+    const existing = await query<{ id: string }>(
+      `SELECT id FROM profiles
+       WHERE LOWER(email) = $1
+          OR regexp_replace(COALESCE(phone, ''), '[^0-9+]', '', 'g') = $2`,
+      [resolvedEmail, normalizedPhone]
+    );
+    if (existing.rows[0]) {
+      return next(conflict('An account with this phone number or email already exists'));
+    }
+
+    const passwordHash = await bcrypt.hash(password, 12);
+    const inserted = await query<{
+      id: string;
+      full_name: string;
+      email: string;
+      phone: string | null;
+      avatar_url: string | null;
+    }>(
+      `INSERT INTO profiles (full_name, email, phone, password_hash)
+       VALUES ($1, $2, $3, $4)
+       RETURNING id, full_name, email, phone, avatar_url`,
+      [fullName, resolvedEmail, normalizedPhone, passwordHash]
+    );
+
+    const user = inserted.rows[0];
+    const roles: UserRole[] = [];
+
+    const accessToken = signAccessToken({
+      id: user.id,
+      email: user.email,
+      fullName: user.full_name,
+      roles,
+    });
+    const refreshToken = signRefreshToken(user.id);
+    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+
+    await query(
+      'INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES ($1, $2, $3)',
+      [user.id, hashToken(refreshToken), expiresAt]
+    );
+
+    await logActivity({
+      userId: user.id,
+      action: 'REGISTER',
+      entityType: 'auth',
+      entityId: user.id,
+      ipAddress: req.ip,
+    });
+
+    res.status(201).json({
       accessToken,
       refreshToken,
       user: {

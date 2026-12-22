@@ -1,6 +1,25 @@
 import { api } from '@/lib/api';
 import { UserRole } from '@/hooks/useAuth';
 
+export interface StaffMember {
+  id: string;
+  roleType: 'director' | 'staff';
+  fullName: string;
+  position_uz?: string;
+  position_ru?: string;
+  position_en?: string;
+  phone?: string;
+  email?: string;
+  workingDays_uz?: string;
+  workingDays_ru?: string;
+  workingDays_en?: string;
+  workingHours?: string;
+  photoUrl?: string;
+  bio_uz?: string;
+  bio_ru?: string;
+  bio_en?: string;
+}
+
 export interface SiteSettingsMap {
   homepage_blocks?: {
     showHero?: boolean;
@@ -23,6 +42,7 @@ export interface SiteSettingsMap {
     working_hours_ru?: string;
     working_hours_en?: string;
     social_telegram?: string;
+    telegram_bot?: string;
     social_instagram?: string;
     social_youtube?: string;
     social_facebook?: string;
@@ -35,6 +55,9 @@ export interface SiteSettingsMap {
     subtitle_ru?: string;
     subtitle_en?: string;
     cover_image?: string;
+  };
+  management?: {
+    members?: StaffMember[];
   };
 }
 
@@ -100,8 +123,12 @@ export interface ActivityLogItem {
 
 export const adminService = {
   getPublicSettings: () => api.get<{ settings: SiteSettingsMap }>('/admin/settings/public'),
-  updateSettings: (key: 'homepage_blocks' | 'contact' | 'hero', value: Record<string, unknown>) =>
-    api.put<{ item: unknown }>(`/admin/settings/${key}`, { value }),
+  submitContactInquiry: (payload: { fullName?: string; phone?: string; message: string }) =>
+    api.post<{ received: boolean }>('/admin/contact-inquiries', payload),
+  updateSettings: (
+    key: 'homepage_blocks' | 'contact' | 'hero' | 'management',
+    value: Record<string, unknown>
+  ) => api.put<{ item: unknown }>(`/admin/settings/${key}`, { value }),
   getDashboardStats: () => api.get<DashboardStats>('/admin/dashboard'),
   getUsers: () => api.get<{ items: AdminUserItem[] }>('/admin/users'),
   createUser: (payload: {

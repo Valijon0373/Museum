@@ -168,6 +168,19 @@ async function seed() {
         cover_image: '/images/hero-museum.jpg',
       },
       {
+        slug: 'management',
+        title_uz: 'Boshqaruv',
+        title_ru: 'Руководство',
+        title_en: 'Management',
+        content_uz:
+          '[Namunaviy kontent] Ushbu sahifa muzey rahbariyati, bo‘lim boshliqlari va boshqaruv tuzilmasi haqidagi rasmiy ma’lumotlarni joylashtirish uchun mo‘ljallangan. Barcha ma’lumotlarni admin panel orqali kiritish va yangilash mumkin.',
+        content_ru:
+          '[Демонстрационный контент] Эта страница предназначена для размещения официальной информации о руководстве музея, заведующих отделами и структуре управления. Данные можно редактировать через панель администратора.',
+        content_en:
+          '[Sample Content] This page is intended for official information about museum leadership, department heads, and governance structure. All details can be added and updated from the Admin Panel.',
+        cover_image: '/images/hero-museum.jpg',
+      },
+      {
         slug: 'lazgi',
         title_uz: 'Lazgi madaniy merosi',
         title_ru: 'Культурное наследие Лазги',

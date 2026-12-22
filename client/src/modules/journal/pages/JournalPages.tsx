@@ -9,14 +9,19 @@ import { toast } from 'sonner';
 import {
   BookOpen,
   CheckCircle2,
+  Clock,
   Download,
   FileText,
+  Mail,
+  MapPin,
+  Phone,
   Quote,
   Search,
   Send,
   Users,
 } from 'lucide-react';
 import { journalService } from '@/modules/journal/services/journalService';
+import { adminService } from '@/services/adminService';
 import {
   Breadcrumbs,
   DemoBadge,
@@ -42,6 +47,7 @@ function JournalSubNav({ lang }: { lang: string }) {
     { to: `/${lang}/journal/issues`, label: t('nav.issues') },
     { to: `/${lang}/journal/articles`, label: t('nav.articles') },
     { to: `/${lang}/journal/publishing-ethics`, label: t('nav.ethics') },
+    { to: `/${lang}/journal/contact`, label: t('nav.contact') },
     { to: `/${lang}/journal/submit`, label: t('nav.submit'), highlight: true },
   ];
   return (
@@ -159,11 +165,11 @@ export function JournalHomePage() {
   );
 }
 
-// /journal/about, /journal/publishing-ethics, /journal/editorial-board
+// /journal/about, /journal/publishing-ethics, /journal/editorial-board, /journal/contact
 export function JournalInfoSubPage({
   section,
 }: {
-  section: 'about' | 'ethics' | 'editorial-board';
+  section: 'about' | 'ethics' | 'editorial-board' | 'contact';
 }) {
   const { lang = 'uz' } = useParams<{ lang: string }>();
   const { t } = useTranslation(['journal', 'common']);
@@ -171,14 +177,27 @@ export function JournalInfoSubPage({
   const { data, isLoading } = useQuery({
     queryKey: ['journal-info'],
     queryFn: journalService.getJournalInfo,
+    enabled: section !== 'contact',
+  });
+
+  const { data: settingsData, isLoading: settingsLoading } = useQuery({
+    queryKey: ['public-settings'],
+    queryFn: adminService.getPublicSettings,
+    enabled: section === 'contact',
   });
 
   const journal = data?.journal;
+  const contact = settingsData?.settings?.contact;
+  const contactAddress = getLocalizedField(contact as Record<string, unknown>, 'address', lang);
+  const contactHours = getLocalizedField(contact as Record<string, unknown>, 'working_hours', lang);
+
   const pageTitle =
     section === 'about'
       ? t('journal:nav.about')
       : section === 'ethics'
       ? t('journal:nav.ethics')
+      : section === 'contact'
+      ? t('journal:nav.contact')
       : t('journal:nav.editorialBoard');
 
   useSeo({ title: pageTitle });
@@ -195,8 +214,57 @@ export function JournalInfoSubPage({
       <JournalSubNav lang={lang} />
       <SectionHeading eyebrow={t('journal:title')} title={pageTitle} />
 
-      {isLoading ? (
+      {(section === 'contact' ? settingsLoading : isLoading) ? (
         <LoadingSkeleton count={1} />
+      ) : section === 'contact' ? (
+        <Card className="p-8">
+          <ul className="space-y-5 text-base text-ink-muted">
+            <li className="flex items-start gap-3">
+              <MapPin className="mt-1 h-5 w-5 shrink-0 text-goldAccent-600" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                  {t('common:footer.addressLabel')}
+                </p>
+                <p className="mt-0.5 text-ink">
+                  {contactAddress || t('common:states.notConfigured')}
+                </p>
+              </div>
+            </li>
+            <li className="flex items-start gap-3">
+              <Clock className="mt-1 h-5 w-5 shrink-0 text-goldAccent-600" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                  {t('common:footer.hoursLabel')}
+                </p>
+                <p className="mt-0.5 text-ink">
+                  {contactHours || t('common:states.notConfigured')}
+                </p>
+              </div>
+            </li>
+            <li className="flex items-start gap-3">
+              <Phone className="mt-1 h-5 w-5 shrink-0 text-goldAccent-600" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                  {t('common:footer.phoneLabel')}
+                </p>
+                <p className="mt-0.5 text-ink">
+                  {contact?.phone || t('common:states.notConfigured')}
+                </p>
+              </div>
+            </li>
+            <li className="flex items-start gap-3">
+              <Mail className="mt-1 h-5 w-5 shrink-0 text-goldAccent-600" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                  {t('common:footer.emailLabel')}
+                </p>
+                <p className="mt-0.5 text-ink">
+                  {contact?.email || t('common:states.notConfigured')}
+                </p>
+              </div>
+            </li>
+          </ul>
+        </Card>
       ) : section === 'editorial-board' ? (
         journal?.editorial_board?.length ? (
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

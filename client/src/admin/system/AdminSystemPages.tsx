@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { Lock, Mail, Plus, Shield, User, Users } from 'lucide-react';
-import { adminService, SiteSettingsMap } from '@/services/adminService';
+import { Lock, Mail, Plus, Shield, Trash2, User, Users } from 'lucide-react';
+import { adminService, SiteSettingsMap, StaffMember } from '@/services/adminService';
 import { UserRole } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -249,7 +249,7 @@ export function AdminSettingsView() {
       key,
       value,
     }: {
-      key: 'homepage_blocks' | 'contact' | 'hero';
+      key: 'homepage_blocks' | 'contact' | 'hero' | 'management';
       value: Record<string, unknown>;
     }) => adminService.updateSettings(key, value),
     onSuccess: () => {
@@ -263,6 +263,35 @@ export function AdminSettingsView() {
   const blocks = settings.homepage_blocks ?? {};
   const hero = settings.hero ?? {};
   const contact = settings.contact ?? {};
+  const members: StaffMember[] = settings.management?.members ?? [];
+
+  const updateMember = (idx: number, patch: Partial<StaffMember>) => {
+    const next = members.map((m, i) => (i === idx ? { ...m, ...patch } : m));
+    setDraft({ ...settings, management: { members: next } });
+  };
+
+  const addMember = (roleType: 'director' | 'staff') => {
+    const next: StaffMember[] = [
+      ...members,
+      {
+        id: `m-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        roleType,
+        fullName: '',
+        position_uz: roleType === 'director' ? 'Muzey direktori' : '',
+        phone: '',
+        email: '',
+        workingDays_uz: 'Dushanba – Shanba',
+        workingHours: '09:00 – 18:00',
+        photoUrl: '',
+      },
+    ];
+    setDraft({ ...settings, management: { members: next } });
+  };
+
+  const removeMember = (idx: number) => {
+    const next = members.filter((_, i) => i !== idx);
+    setDraft({ ...settings, management: { members: next } });
+  };
 
   return (
     <div className="space-y-6">
@@ -407,6 +436,20 @@ export function AdminSettingsView() {
               setDraft({ ...settings, contact: { ...contact, working_hours_uz: e.target.value } })
             }
           />
+          <Input
+            placeholder="Telegram Admin (masalan: t.me/username)"
+            value={contact.social_telegram || ''}
+            onChange={(e) =>
+              setDraft({ ...settings, contact: { ...contact, social_telegram: e.target.value } })
+            }
+          />
+          <Input
+            placeholder="Telegram Bot (masalan: @bot_username)"
+            value={contact.telegram_bot || ''}
+            onChange={(e) =>
+              setDraft({ ...settings, contact: { ...contact, telegram_bot: e.target.value } })
+            }
+          />
         </div>
         <Button
           onClick={() =>
@@ -417,6 +460,106 @@ export function AdminSettingsView() {
           }
         >
           Aloqa ma’lumotlarini saqlash
+        </Button>
+      </Card>
+
+      {/* Management (Director & Staff) Settings */}
+      <Card className="space-y-4 p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="font-serif text-xl font-bold text-emeraldHeritage-800">
+            Boshqaruv (Direktor va xodimlar)
+          </h3>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={() => addMember('director')}>
+              <Plus className="h-3.5 w-3.5" /> Direktor qo‘shish
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => addMember('staff')}>
+              <Plus className="h-3.5 w-3.5" /> Xodim qo‘shish
+            </Button>
+          </div>
+        </div>
+
+        {members.length === 0 ? (
+          <p className="text-sm text-ink-muted">
+            Hozircha direktor yoki xodim qo‘shilmagan. Yuqoridagi tugmalar orqali ma’lumotlarni
+            kiriting.
+          </p>
+        ) : (
+          <div className="space-y-4">
+            {members.map((member, idx) => (
+              <div
+                key={member.id}
+                className="space-y-3 rounded-xl border border-sand-300 bg-sand-50/60 p-4"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <select
+                    value={member.roleType}
+                    onChange={(e) =>
+                      updateMember(idx, {
+                        roleType: e.target.value as 'director' | 'staff',
+                      })
+                    }
+                    className="rounded-lg border border-sand-300 bg-white px-3 py-1.5 text-sm font-medium text-emeraldHeritage-900"
+                  >
+                    <option value="director">Direktor</option>
+                    <option value="staff">Xodim</option>
+                  </select>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => removeMember(idx)}
+                    className="text-red-600 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" /> O‘chirish
+                  </Button>
+                </div>
+
+                <div className="grid gap-3 md:grid-cols-2">
+                  <Input
+                    placeholder="F.I.Sh."
+                    value={member.fullName}
+                    onChange={(e) => updateMember(idx, { fullName: e.target.value })}
+                  />
+                  <Input
+                    placeholder="Lavozimi (UZ)"
+                    value={member.position_uz || ''}
+                    onChange={(e) => updateMember(idx, { position_uz: e.target.value })}
+                  />
+                  <Input
+                    placeholder="Telefon raqami"
+                    value={member.phone || ''}
+                    onChange={(e) => updateMember(idx, { phone: e.target.value })}
+                  />
+                  <Input
+                    placeholder="Email (ixtiyoriy)"
+                    value={member.email || ''}
+                    onChange={(e) => updateMember(idx, { email: e.target.value })}
+                  />
+                  <Input
+                    placeholder="Ish kunlari (masalan: Dushanba – Shanba)"
+                    value={member.workingDays_uz || ''}
+                    onChange={(e) => updateMember(idx, { workingDays_uz: e.target.value })}
+                  />
+                  <Input
+                    placeholder="Ish vaqti (masalan: 09:00 – 18:00)"
+                    value={member.workingHours || ''}
+                    onChange={(e) => updateMember(idx, { workingHours: e.target.value })}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <Button
+          onClick={() =>
+            saveMutation.mutate({
+              key: 'management',
+              value: { members } as Record<string, unknown>,
+            })
+          }
+        >
+          Boshqaruv ma’lumotlarini saqlash
         </Button>
       </Card>
     </div>

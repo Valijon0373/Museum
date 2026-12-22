@@ -17,11 +17,19 @@ export interface AuthUser {
   roles: UserRole[];
 }
 
+interface RegisterInput {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  password: string;
+}
+
 interface AuthContextValue {
   user: AuthUser | null;
   isLoading: boolean;
   isAuthenticated: boolean;
-  login: (email: string, password: string) => Promise<AuthUser>;
+  login: (identifier: string, password: string) => Promise<AuthUser>;
+  register: (payload: RegisterInput) => Promise<AuthUser>;
   logout: () => Promise<void>;
   hasRole: (...roles: UserRole[]) => boolean;
 }
@@ -54,12 +62,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     void loadMe();
   }, [loadMe]);
 
-  const login = async (email: string, password: string) => {
+  const login = async (identifier: string, password: string) => {
     const res = await api.post<{
       accessToken: string;
       refreshToken: string;
       user: AuthUser;
-    }>('/auth/login', { email, password });
+    }>('/auth/login', { identifier, password });
+    setAuthTokens(res.accessToken, res.refreshToken);
+    setUser(res.user);
+    return res.user;
+  };
+
+  const register = async (payload: RegisterInput) => {
+    const res = await api.post<{
+      accessToken: string;
+      refreshToken: string;
+      user: AuthUser;
+    }>('/auth/register', payload);
     setAuthTokens(res.accessToken, res.refreshToken);
     setUser(res.user);
     return res.user;
@@ -91,6 +110,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isLoading,
         isAuthenticated: Boolean(user),
         login,
+        register,
         logout,
         hasRole,
       }}

@@ -1,6 +1,7 @@
 {
   "sectionTitle": "Museum & Cultural Heritage",
   "aboutTitle": "About the Museum",
+  "managementTitle": "Management",
   "lazgiTitle": "Lazgi Heritage",
   "avestoTitle": "Avesto Heritage",
   "artifactsTitle": "Artifact Collection",
@@ -25,5 +26,19 @@
     "category": "Category",
     "relatedArtifacts": "Related Artifacts",
     "gallery": "Additional Media"
+  },
+  "management": {
+    "subtitle": "Museum director and staff directory, working days, working hours, and contact information.",
+    "directorSection": "Director",
+    "staffSection": "Staff",
+    "directorPositionDefault": "Museum Director",
+    "staffPositionDefault": "Museum Staff",
+    "workingDays": "Working Days",
+    "workingHours": "Working Hours",
+    "phone": "Phone Number",
+    "email": "Email",
+    "notSetNotice": "Details can be configured in Admin Panel → Site Settings → Management.",
+    "sampleScheduleDays": "Monday – Saturday",
+    "sampleScheduleHours": "09:00 – 18:00"
   }
 }

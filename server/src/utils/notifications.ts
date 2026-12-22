@@ -5,7 +5,8 @@ export interface NotificationEvent {
     | 'booking_created_admin'
     | 'booking_created_customer'
     | 'booking_status_changed'
-    | 'submission_created_admin';
+    | 'submission_created_admin'
+    | 'inquiry_created_admin';
   recipientEmail?: string | null;
   subject: string;
   message: string;
@@ -27,7 +28,9 @@ export async function dispatchNotification(event: NotificationEvent): Promise<{
   if (
     env.telegramBotToken &&
     env.telegramAdminChatId &&
-    (event.type === 'booking_created_admin' || event.type === 'submission_created_admin')
+    (event.type === 'booking_created_admin' ||
+      event.type === 'submission_created_admin' ||
+      event.type === 'inquiry_created_admin')
   ) {
     try {
       const resp = await fetch(

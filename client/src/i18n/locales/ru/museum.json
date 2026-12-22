@@ -1,6 +1,7 @@
 {
   "sectionTitle": "Музей и культурное наследие",
   "aboutTitle": "О музее",
+  "managementTitle": "Руководство",
   "lazgiTitle": "Наследие Лазги",
   "avestoTitle": "Наследие Авесты",
   "artifactsTitle": "Каталог экспонатов",
@@ -25,5 +26,19 @@
     "category": "Категория",
     "relatedArtifacts": "Похожие экспонаты",
     "gallery": "Дополнительные изображения"
+  },
+  "management": {
+    "subtitle": "Директор и сотрудники музея, рабочие дни, часы работы и контактные данные.",
+    "directorSection": "Директор",
+    "staffSection": "Сотрудники",
+    "directorPositionDefault": "Директор музея",
+    "staffPositionDefault": "Сотрудник музея",
+    "workingDays": "Рабочие дни",
+    "workingHours": "Часы работы",
+    "phone": "Телефон",
+    "email": "Email",
+    "notSetNotice": "Данные заполняются в разделе Админ-панель → Настройки сайта → Руководство.",
+    "sampleScheduleDays": "Понедельник – Суббота",
+    "sampleScheduleHours": "09:00 – 18:00"
   }
 }

@@ -10,6 +10,7 @@ import {
   MuseumStaticPage,
   VirtualTourPage,
 } from '@/modules/museum/pages/MuseumPages';
+import { ManagementPage } from '@/modules/museum/pages/ManagementPage';
 import {
   ArticleDetailPage,
   JournalArticlesPage,
@@ -67,6 +68,10 @@ export const router = createBrowserRouter([
         element: <MuseumStaticPage slug="about-museum" fallbackTitleKey="aboutTitle" />,
       },
       {
+        path: 'museum/management',
+        element: <ManagementPage />,
+      },
+      {
         path: 'museum/lazgi',
         element: (
           <MuseumStaticPage
@@ -106,6 +111,7 @@ export const router = createBrowserRouter([
       { path: 'journal/articles/:slug', element: <ArticleDetailPage /> },
       { path: 'journal/submit', element: <SubmitArticlePage /> },
       { path: 'journal/publishing-ethics', element: <JournalInfoSubPage section="ethics" /> },
+      { path: 'journal/contact', element: <JournalInfoSubPage section="contact" /> },
 
       // Tourism & Booking Module
       { path: 'tourism', element: <TourPackagesPage /> },

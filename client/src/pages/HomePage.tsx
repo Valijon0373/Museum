@@ -1,9 +1,11 @@
-import { Link, useParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, BookOpen, Compass, Landmark, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SectionHeading, LoadingSkeleton } from '@/components/common/States';
+import { ContactSection } from '@/components/common/ContactSection';
 import {
   ArtifactCard,
   ArticleCard,
@@ -20,7 +22,17 @@ import { getLocalizedField, resolveMediaUrl } from '@/lib/utils';
 
 export function HomePage() {
   const { lang = 'uz' } = useParams<{ lang: string }>();
+  const location = useLocation();
   const { t } = useTranslation(['common', 'museum', 'journal', 'tourism']);
+
+  useEffect(() => {
+    if (location.hash === '#aloqa') {
+      const el = document.getElementById('aloqa');
+      if (el) {
+        requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      }
+    }
+  }, [location.hash]);
 
   const { data: settingsData } = useQuery({
     queryKey: ['public-settings'],
@@ -406,6 +418,9 @@ export function HomePage() {
           </div>
         </section>
       )}
+
+      {/* 10. CONTACT & INQUIRY SECTION */}
+      <ContactSection contact={settingsData?.settings?.contact} />
     </div>
   );
 }

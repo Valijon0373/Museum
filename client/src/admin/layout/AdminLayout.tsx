@@ -240,7 +240,15 @@ export function AdminLayout() {
   );
 
   return (
-    <RoleGuard>
+    <RoleGuard
+      allowedRoles={[
+        'super_admin',
+        'museum_admin',
+        'journal_editor',
+        'tourism_manager',
+        'content_editor',
+      ]}
+    >
       <div className="flex min-h-screen bg-sand-50">
         {/* Desktop Sidebar */}
         <aside className="hidden w-64 shrink-0 lg:block">{renderNav()}</aside>
