@@ -80,12 +80,31 @@ export interface DashboardStats {
     bookingsConfirmed: number;
     bookingsCancelled: number;
     bookingsCompleted: number;
+    usersTotal: number;
+    usersPublic: number;
+    inquiriesTotal: number;
+    inquiriesLast30Days: number;
+    managementTotal: number;
+    managementDirectors: number;
+    managementStaff: number;
   };
   monthlyBookings: Array<{
     month: string;
     total: number;
     confirmed: number;
     cancelled: number;
+  }>;
+  monthlyActivity: Array<{
+    month: string;
+    inquiries: number;
+    registrations: number;
+  }>;
+  recentInquiries: Array<{
+    id: string;
+    fullName: string;
+    phone: string;
+    message: string;
+    created_at: string;
   }>;
   recentActivity: Array<{
     id: string;
@@ -97,6 +116,7 @@ export interface DashboardStats {
     actor_name?: string | null;
     actor_email?: string | null;
   }>;
+  missingModules?: string[];
 }
 
 export interface AdminUserItem {
@@ -106,6 +126,19 @@ export interface AdminUserItem {
   phone?: string | null;
   is_active: boolean;
   roles: UserRole[];
+  created_at: string;
+}
+
+export type InquiryStatus = 'new' | 'in_progress' | 'done';
+
+export interface ContactInquiryItem {
+  id: string;
+  fullName: string;
+  phone: string;
+  message: string;
+  status: InquiryStatus;
+  adminNote?: string;
+  ipAddress?: string | null;
   created_at: string;
 }
 
@@ -144,6 +177,23 @@ export const adminService = {
     api.patch<{ item: { id: string; is_active: boolean } }>(`/admin/users/${id}/status`, {
       isActive,
     }),
+  updateUser: (
+    id: string,
+    payload: {
+      fullName: string;
+      phone?: string;
+      email: string;
+      isActive: boolean;
+      roles: UserRole[];
+    }
+  ) => api.put<{ item: AdminUserItem }>(`/admin/users/${id}`, payload),
+  deleteUser: (id: string) => api.delete<{ deleted: boolean }>(`/admin/users/${id}`),
+  getContactInquiries: (limit = 100) =>
+    api.get<{ items: ContactInquiryItem[] }>(`/admin/contact-inquiries?limit=${limit}`),
+  updateContactInquiryStatus: (
+    id: string,
+    payload: { status: InquiryStatus; adminNote?: string }
+  ) => api.patch<{ item: ContactInquiryItem }>(`/admin/contact-inquiries/${id}/status`, payload),
   getActivityLogs: (limit = 100) =>
     api.get<{ items: ActivityLogItem[] }>('/admin/activity-logs', { limit }),
 };

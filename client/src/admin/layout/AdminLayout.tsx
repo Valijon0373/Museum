@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquare,
   Package,
   Settings,
   Users,
@@ -149,6 +150,12 @@ export function AdminLayout() {
     {
       title: t('nav.system'),
       items: [
+        {
+          to: '/admin/inquiries',
+          label: t('nav.inquiries'),
+          icon: <MessageSquare className="h-4 w-4" />,
+          roles: ['super_admin', 'museum_admin'],
+        },
         {
           to: '/admin/users',
           label: t('nav.users'),

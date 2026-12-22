@@ -61,6 +61,7 @@ authRouter.post('/login', authLimiter, validateBody(loginSchema), async (req, re
     const rawIdentifier = (body.identifier || body.email || body.phone || '').trim();
     const password = body.password;
     const isEmail = rawIdentifier.includes('@');
+    const isPhone = !isEmail && /^[+\d\s()-]{7,}$/.test(rawIdentifier);
 
     const userRes = await query<{
       id: string;
@@ -73,10 +74,16 @@ authRouter.post('/login', authLimiter, validateBody(loginSchema), async (req, re
     }>(
       isEmail
         ? 'SELECT id, full_name, email, password_hash, phone, avatar_url, is_active FROM profiles WHERE LOWER(email) = $1'
+        : isPhone
+        ? `SELECT id, full_name, email, password_hash, phone, avatar_url, is_active
+           FROM profiles
+           WHERE regexp_replace(COALESCE(phone, ''), '[^0-9+]', '', 'g') = $1`
         : `SELECT id, full_name, email, password_hash, phone, avatar_url, is_active
            FROM profiles
-           WHERE regexp_replace(COALESCE(phone, ''), '[^0-9+]', '', 'g') = $1`,
-      [isEmail ? rawIdentifier.toLowerCase() : normalizePhone(rawIdentifier)]
+           WHERE LOWER(email) = $1
+              OR (email NOT LIKE '%@users.lazgi-avesto.local' AND LOWER(SPLIT_PART(email, '@', 1)) = $1)
+           LIMIT 1`,
+      [isPhone ? normalizePhone(rawIdentifier) : rawIdentifier.toLowerCase()]
     );
 
     const user = userRes.rows[0];

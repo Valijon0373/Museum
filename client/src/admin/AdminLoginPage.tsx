@@ -1,18 +1,18 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
-import { Landmark, Lock } from 'lucide-react';
+import { Eye, EyeOff, Landmark, Lock } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
 const loginSchema = z.object({
-  email: z.string().email('To‘g‘ri elektron pochta manzilini kiriting'),
+  login: z.string().trim().min(2, 'Loginni kiriting'),
   password: z.string().min(6, 'Parol kamida 6 ta belgidan iborat bo‘lishi kerak'),
 });
 
@@ -22,6 +22,7 @@ export function AdminLoginPage() {
   const { i18n } = useTranslation('admin');
   const t = i18n.getFixedT('uz', 'admin');
   const { login, isAuthenticated } = useAuth();
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo =
@@ -41,7 +42,7 @@ export function AdminLoginPage() {
 
   const onSubmit = async (values: LoginForm) => {
     try {
-      await login(values.email, values.password);
+      await login(values.login, values.password);
       toast.success('Tizimga muvaffaqiyatli kirdingiz');
       navigate(redirectTo, { replace: true });
     } catch (err) {
@@ -64,13 +65,33 @@ export function AdminLoginPage() {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div>
-            <label className="mb-1 block text-sm font-medium">{t('email')}</label>
-            <Input type="email" autoComplete="email" {...register('email')} />
-            {errors.email && <p className="mt-1 text-xs text-red-700">{errors.email.message}</p>}
+            <label className="mb-1 block text-sm font-medium">Login</label>
+            <Input
+              type="text"
+              autoComplete="username"
+              placeholder="admin"
+              {...register('login')}
+            />
+            {errors.login && <p className="mt-1 text-xs text-red-700">{errors.login.message}</p>}
           </div>
           <div>
             <label className="mb-1 block text-sm font-medium">{t('password')}</label>
-            <Input type="password" autoComplete="current-password" {...register('password')} />
+            <div className="relative">
+              <Input
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                className="pr-10"
+                {...register('password')}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Parolni yashirish' : 'Parolni ko‘rsatish'}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle transition-colors hover:text-emeraldHeritage-800 focus:outline-none"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
             {errors.password && (
               <p className="mt-1 text-xs text-red-700">{errors.password.message}</p>
             )}

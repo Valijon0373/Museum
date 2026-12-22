@@ -47,6 +47,7 @@ import {
 } from '@/admin/tourism/AdminTourismPages';
 import {
   AdminActivityLogsView,
+  AdminInquiriesView,
   AdminSettingsView,
   AdminUsersView,
 } from '@/admin/system/AdminSystemPages';
@@ -220,6 +221,14 @@ export const router = createBrowserRouter([
       },
 
       // System CMS
+      {
+        path: 'inquiries',
+        element: (
+          <RoleGuard allowedRoles={['super_admin', 'museum_admin']}>
+            <AdminInquiriesView />
+          </RoleGuard>
+        ),
+      },
       {
         path: 'users',
         element: (
